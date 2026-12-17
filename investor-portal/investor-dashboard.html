@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الممول — نموذج</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{--bg:#f2f4f7;--card:#fff;--ink:#18202b;--muted:#667085;--line:#e4e7ec;--accent:#0f5c4c;--accent-soft:#e3f1ed;
+    --ok:#067647;--ok-bg:#dcfae6;--warn:#b54708;--warn-bg:#fef0c7;--info:#175cd3;--info-bg:#d1e9ff;--bad:#b42318;--bad-bg:#fee4e2;--gray-bg:#f2f4f7}
+  *{box-sizing:border-box}
+  body{margin:0;background:#d0d5dd;font-family:"Plex Arabic","DejaVu Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .phone{max-width:420px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:84px;overflow:hidden}
+  header{background:var(--accent);color:#fff;padding:18px 18px 56px}
+  header .top{display:flex;justify-content:space-between;align-items:center}
+  header .hello{font-size:13px;opacity:.85}
+  header .name{font-size:19px;font-weight:700}
+  .bell{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;position:relative;border:0;color:#fff;font-size:18px}
+  .bell i{position:absolute;top:7px;left:8px;width:8px;height:8px;border-radius:50%;background:#fdb022}
+  .chips{display:flex;gap:8px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+  .chip{flex:none;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .chip.on{background:#fff;color:var(--accent);font-weight:700}
+  main{margin-top:-40px;padding:0 14px}
+  .card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.06);margin-bottom:12px}
+  .proj{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .proj h2{font-size:16px;margin:0 0 2px}
+  .muted{color:var(--muted);font-size:12.5px}
+  .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .b-ok{background:var(--ok-bg);color:var(--ok)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-info{background:var(--info-bg);color:var(--info)}.b-bad{background:var(--bad-bg);color:var(--bad)}.b-gray{background:var(--gray-bg);color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:14px}
+  .k .l{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+  .k .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+  .k .v small{font-size:12px;font-weight:500;color:var(--muted)}
+  .v.green{color:var(--ok)}.v.amber{color:var(--warn)}.v.red{color:var(--bad)}
+  .next{border:1px solid #f7d58a;background:#fffaeb}
+  .next .row{display:flex;justify-content:space-between;align-items:center}
+  .next .amt{font-size:22px;font-weight:700}
+  .next .note{font-size:12.5px;color:#93370d;margin-top:6px;line-height:1.6}
+  .sec-title{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px}
+  .sec-title h3{margin:0;font-size:15px}
+  .q{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;font:inherit;color:inherit;text-align:right}
+  .q:last-child{border-bottom:0}
+  .q .t{font-weight:700;font-size:14px}
+  .q .a{font-weight:700;font-variant-numeric:tabular-nums;font-size:14.5px;margin-bottom:3px}
+  .q .end{text-align:left;display:flex;flex-direction:column;align-items:flex-end}
+  .q .chev{color:#98a2b3;margin-inline-start:6px}
+  .loss-strip{display:flex;gap:8px;align-items:flex-start;background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin-top:12px}
+  nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 12px}
+  nav button{background:none;border:0;font:inherit;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+  nav button .ic{font-size:19px}
+  nav button.on{color:var(--accent);font-weight:700}
+  .view{display:none}.view.on{display:block}
+  .tx{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .tx:last-child{border-bottom:0}
+  .tx .a{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+  .doc{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .doc:last-child{border-bottom:0}
+  .link{color:var(--accent);font-weight:700;text-decoration:none;font-size:13px}
+  /* sheet */
+  .scrim{position:fixed;inset:0;background:rgba(16,24,40,.45);display:none;z-index:10}
+  .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:420px;background:#fff;border-radius:20px 20px 0 0;z-index:11;transition:transform .25s ease;max-height:88vh;overflow:auto;padding:10px 18px 22px}
+  .sheet.open{transform:translate(-50%,0)}
+  .grab{width:40px;height:4px;border-radius:2px;background:#d0d5dd;margin:0 auto 12px}
+  .sheet h3{margin:0 0 2px;font-size:17px}
+  .calc{margin:14px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .calc .r{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13.5px;border-bottom:1px solid var(--line)}
+  .calc .r:last-child{border-bottom:0}
+  .calc .r .n{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;text-align:left}
+  .calc .r.sub{color:var(--muted);font-size:12.5px;padding-top:0;margin-top:-6px;border-bottom:1px solid var(--line)}
+  .calc .r.tot{background:var(--accent-soft);font-weight:700}
+  .calc .r.neg .n{color:var(--bad)}
+  .expl{font-size:12.5px;color:var(--muted);line-height:1.7;margin:6px 0 12px}
+  .btns{display:flex;gap:10px;margin-top:10px}
+  .btn{flex:1;border-radius:12px;padding:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .confirmed{display:flex;gap:8px;align-items:center;background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:12px;font-weight:700;font-size:13.5px;margin-top:10px}
+  .proof{display:flex;justify-content:space-between;align-items:center;background:var(--gray-bg);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:6px}
+  .toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-120%);background:#101828;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:20;transition:transform .25s}
+  .toast.show{transform:translate(-50%,0)}
+  .demo{font-size:11px;text-align:center;color:var(--muted);margin:6px 0 10px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <div class="top">
+      <div><div class="hello">مرحبًا،</div><div class="name">أحمد سالم</div></div>
+      <button class="bell" aria-label="الإشعارات">🔔<i></i></button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="view on" id="v-home">
+      <div class="card">
+        <div class="proj">
+          <div><h2 id="p-name"></h2><div class="muted" id="p-meta"></div></div>
+          <span class="badge b-ok">نشطة</span>
+        </div>
+        <div class="grid">
+          <div class="k"><div class="l">رأس المال القائم</div><div class="v" id="k-cap"></div></div>
+          <div class="k"><div class="l">نسبة الممولين من ربح المشروع</div><div class="v" id="k-pool"></div></div>
+          <div class="k"><div class="l">نسبتك من حصة الممولين <span id="k-share-q"></span></div><div class="v" id="k-share"></div></div>
+          <div class="k"><div class="l">الأرباح المعتمدة</div><div class="v green" id="k-appr"></div></div>
+          <div class="k"><div class="l">الأرباح المدفوعة</div><div class="v" id="k-paid"></div></div>
+          <div class="k"><div class="l">معتمدة وغير مدفوعة</div><div class="v amber" id="k-unpaid"></div></div>
+        </div>
+        <div id="k-loss"></div>
+      </div>
+
+      <div class="card next" id="next"></div>
+
+      <div class="card">
+        <div class="sec-title"><h3>سجل الأرباح</h3><span class="muted">اضغط على الربع لتفاصيل الحساب</span></div>
+        <div id="quarters"></div>
+      </div>
+      <div class="demo">نموذج توضيحي ببيانات افتراضية</div>
+    </section>
+
+    <!-- LEDGER -->
+    <section class="view" id="v-ledger">
+      <div class="card" style="margin-top:0">
+        <div class="sec-title"><h3>السجل المالي</h3><a class="link" href="#" onclick="toast('سيتم تنزيل كشف الحساب PDF');return false">تنزيل كشف حساب</a></div>
+        <div id="ledger"></div>
+      </div>
+    </section>
+
+    <!-- DOCS -->
+    <section class="view" id="v-docs">
+      <div class="card" style="margin-top:0">
+        <div class="sec-title"><h3>المستندات</h3></div>
+        <div id="docs"></div>
+      </div>
+    </section>
+
+    <!-- REQUESTS -->
+    <section class="view" id="v-req">
+      <div class="card" style="margin-top:0">
+        <div class="sec-title"><h3>الطلبات</h3></div>
+        <div class="btns" style="margin-top:0">
+          <button class="btn primary" onclick="toast('نموذج طلب استرداد رأس مال')">طلب استرداد</button>
+          <button class="btn" onclick="toast('نموذج استفسار عن عملية')">استفسار</button>
+        </div>
+        <p class="expl" style="margin-top:14px">يُنفّذ الاسترداد في نهاية الربع بعد اعتماد نتيجته. يمكنك متابعة حالة كل طلب والرد عليه من هنا بدل الاتصال.</p>
+        <div class="tx"><span>استفسار عن موعد صرف الربع الثالث 2026<br><span class="muted">20 نوفمبر 2026</span></span><span class="badge b-ok" style="align-self:center">تم الرد</span></div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="on" data-v="home"><span class="ic">⌂</span>الرئيسية</button>
+    <button data-v="ledger"><span class="ic">☰</span>السجل</button>
+    <button data-v="docs"><span class="ic">▤</span>المستندات</button>
+    <button data-v="req"><span class="ic">✉</span>الطلبات</button>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const projects = [
+  { id:"z1", chip:"صيانة مواقع الغرب · د.ل", name:"صيانة مواقع الغرب", company:"زين", cur:"د.ل", dec:3,
+    capital:300000, pool:60, lastShareQ:"الربع الثالث 2026", lastShare:38.50, carried:0,
+    next:{ amount:22650, quarter:"الربع الثالث 2026", status:"deferred", date:"15 يناير 2027", old:"31 أكتوبر 2026",
+      note:"تم تأجيل الصرف حسب السيولة. الربح معتمد ومحفوظ لك بالكامل، وسيُرسل لك إشعار عند الصرف." },
+    quarters:[
+      { q:"الربع الرابع 2026", status:"calc" },
+      { q:"الربع الثالث 2026", status:"deferred", net:150000, pool:90000, share:38.50, mine:34650, carriedIn:-12000, dist:22650, carriedOut:0, approved:"20 أكتوبر 2026" },
+      { q:"الربع الثاني 2026", status:"loss", net:-30000, share:40.00, mine:-12000, carriedIn:0, dist:0, carriedOut:-12000, approved:"18 يوليو 2026" },
+      { q:"الربع الأول 2026", status:"paid", net:200000, pool:120000, share:39.13, mine:46956.522, carriedIn:0, dist:46956.522, carriedOut:0, approved:"16 أبريل 2026", paidOn:"30 أبريل 2026", ref:"TRF-2026-0417", confirmed:false }
+    ]},
+  { id:"m1", chip:"مواقع وهران · د.ج", name:"مواقع وهران", company:"متّين", cur:"د.ج", dec:2,
+    capital:2000000, pool:55, lastShareQ:"الربع الثالث 2026", lastShare:12.40, carried:0,
+    next:null,
+    quarters:[
+      { q:"الربع الرابع 2026", status:"calc" },
+      { q:"الربع الثالث 2026", status:"paid", net:1800000, pool:990000, share:12.40, mine:122760, carriedIn:0, dist:122760, carriedOut:0, approved:"22 أكتوبر 2026", paidOn:"5 نوفمبر 2026", ref:"DZ-2026-1105", confirmed:true }
+    ]}
+];
+const STATUS = {
+  calc:{t:"قيد الاحتساب",c:"b-gray"}, paid:{t:"مدفوع",c:"b-ok"}, approved:{t:"معتمد بانتظار الصرف",c:"b-info"},
+  deferred:{t:"معتمد · مؤجل الصرف",c:"b-warn"}, loss:{t:"خسارة مرحّلة",c:"b-bad"}, partial:{t:"مدفوع جزئيًا",c:"b-info"}
+};
+let cur = projects[0];
+const fmt = (n,p=cur) => { const s = Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:Number.isInteger(n)?0:p.dec,maximumFractionDigits:p.dec}); return (n<0?"−":"")+s; };
+const money = (n,p=cur) => `${fmt(n,p)} <small>${p.cur}</small>`;
+const $ = id => document.getElementById(id);
+
+function totals(p){
+  let appr=0, paid=0;
+  p.quarters.forEach(q=>{ if(q.dist){ appr+=q.dist; if(q.status==="paid") paid+=q.dist; }});
+  return {appr, paid, unpaid:appr-paid};
+}
+
+function render(){
+  $("chips").innerHTML = projects.map(p=>`<button class="chip ${p===cur?"on":""}" data-id="${p.id}">${p.chip}</button>`).join("");
+  $("p-name").textContent = "مشروع " + cur.name;
+  $("p-meta").textContent = `شركة ${cur.company} · العملة ${cur.cur}`;
+  const t = totals(cur);
+  $("k-cap").innerHTML = money(cur.capital);
+  $("k-pool").innerHTML = cur.pool + "%";
+  $("k-share").innerHTML = cur.lastShare.toFixed(2) + "%";
+  $("k-share-q").textContent = "(" + cur.lastShareQ + ")";
+  $("k-appr").innerHTML = money(t.appr);
+  $("k-paid").innerHTML = money(t.paid);
+  $("k-unpaid").innerHTML = money(t.unpaid);
+  $("k-loss").innerHTML = cur.carried < 0
+    ? `<div class="loss-strip">⚠ <span>خسارة مرحّلة ${money(cur.carried)} تُجبر من أرباح الأرباع القادمة قبل أي توزيع.</span></div>` : "";
+
+  if(cur.next){
+    const s = STATUS[cur.next.status];
+    $("next").style.display="";
+    $("next").innerHTML = `<div class="row"><span class="muted">الدفعة القادمة · ${cur.next.quarter}</span><span class="badge ${s.c}">${s.t}</span></div>
+      <div class="row" style="margin-top:6px"><span class="amt">${money(cur.next.amount)}</span><span style="font-weight:700">${cur.next.date}</span></div>
+      <div class="note">${cur.next.note}<br><span class="muted">الموعد السابق: ${cur.next.old}</span></div>`;
+  } else {
+    $("next").style.display="";
+    $("next").innerHTML = `<div class="row"><span class="muted">الدفعة القادمة</span><span class="badge b-gray">لا توجد</span></div>
+      <div class="note" style="color:var(--muted)">كل الأرباح المعتمدة مدفوعة. نتيجة الربع الرابع 2026 تُعتمد بعد المراجعة المالية في نهاية الربع.</div>`;
+  }
+
+  $("quarters").innerHTML = cur.quarters.map((q,i)=>{
+    const s = STATUS[q.status];
+    let a = q.status==="calc" ? `<span class="muted">يُعتمد بعد نهاية الربع</span>`
+          : q.status==="loss" ? `<span class="a" style="color:var(--bad)">لا توزيع</span>`
+          : `<span class="a">${money(q.dist)}</span>`;
+    return `<button class="q" data-i="${i}"><span class="t">${q.q}</span><span style="display:flex;align-items:center"><span class="end">${a}<span class="badge ${s.c}">${s.t}</span></span>${q.status!=="calc"?'<span class="chev">‹</span>':""}</span></button>`;
+  }).join("");
+
+  // ledger
+  const rows = [];
+  cur.quarters.forEach(q=>{
+    if(q.status==="paid") rows.push([`صرف ربح ${q.q}`, q.paidOn, q.dist]);
+    if(q.dist) rows.push([`اعتماد ربح ${q.q}`, q.approved, q.dist]);
+    if(q.status==="loss") rows.push([`اعتماد نتيجة ${q.q} — خسارة مرحّلة`, q.approved, q.mine]);
+  });
+  rows.push([`رصيد افتتاحي معتمد — رأس المال`, "31 ديسمبر 2025", cur.capital]);
+  $("ledger").innerHTML = rows.map(r=>`<div class="tx"><span>${r[0]}<br><span class="muted">${r[1]}</span></span><span class="a" style="${r[2]<0?'color:var(--bad)':''}">${fmt(r[2])} ${cur.cur}</span></div>`).join("");
+
+  $("docs").innerHTML = [
+    ["عقد مضاربة في مشروع " + cur.name, "موقّع"],
+    ["كشف الربع الثالث 2026", "PDF"],
+    ["كشف الرصيد الافتتاحي", "مؤكَّد منك"]
+  ].map(d=>`<div class="doc"><span>${d[0]}<br><span class="muted">${d[1]}</span></span><a class="link" href="#" onclick="toast('فتح المستند');return false">عرض</a></div>`).join("");
+}
+
+function openSheet(i){
+  const q = cur.quarters[i]; if(q.status==="calc") return;
+  const s = STATUS[q.status];
+  let html = `<div class="grab"></div><div class="proj"><div><h3>${q.q}</h3><div class="muted">مشروع ${cur.name} · اعتُمد ${q.approved}</div></div><span class="badge ${s.c}">${s.t}</span></div><div class="calc">`;
+  if(q.net >= 0){
+    html += `<div class="r"><span>صافي ربح المشروع في الربع</span><span class="n">${money(q.net)}</span></div>
+      <div class="r"><span>حصة الممولين (${cur.pool}%)</span><span class="n">${money(q.pool)}</span></div>
+      <div class="r"><span>نسبتك من حصة الممولين</span><span class="n">${q.share.toFixed(2)}%</span></div>
+      <div class="r sub"><span>حسب رأس مالك وعدد أيامه في المشروع خلال الربع</span><span></span></div>
+      <div class="r"><span>نصيبك من الربع</span><span class="n">${money(q.mine)}</span></div>`;
+    if(q.carriedIn<0) html += `<div class="r neg"><span>جبر خسارة مرحّلة من الربع السابق</span><span class="n">${money(q.carriedIn)}</span></div>`;
+    html += `<div class="r tot"><span>الربح المعتمد القابل للتوزيع</span><span class="n">${money(q.dist)}</span></div></div>`;
+  } else {
+    html += `<div class="r neg"><span>صافي نتيجة المشروع في الربع</span><span class="n">${money(q.net)}</span></div>
+      <div class="r"><span>نسبتك من رؤوس الأموال</span><span class="n">${q.share.toFixed(2)}%</span></div>
+      <div class="r neg"><span>نصيبك من الخسارة</span><span class="n">${money(q.mine)}</span></div>
+      <div class="r tot"><span>الربح القابل للتوزيع</span><span class="n">${money(0)}</span></div></div>
+      <p class="expl">لا يُوزَّع ربح في هذا الربع. تُرحَّل الخسارة وتُجبر من أرباح الأرباع القادمة قبل أي توزيع، ولا تُخصم من رأس مالك ما دام المشروع قائمًا.</p>`;
+  }
+  if(q.status==="deferred"){
+    html += `<p class="expl">الربح معتمد ومحفوظ لك. موعد الصرف المتوقع <b>${cur.next.date}</b> بعد التأجيل حسب السيولة (الموعد السابق ${cur.next.old}).</p>`;
+  }
+  if(q.status==="paid"){
+    html += `<div class="proof"><span>تم الصرف ${q.paidOn}<br><span class="muted">المرجع ${q.ref}</span></span><a class="link" href="#" onclick="toast('عرض إثبات الصرف');return false">إثبات الصرف</a></div>`;
+    html += q.confirmed
+      ? `<div class="confirmed">✓ أكدت استلام هذه الدفعة</div>`
+      : `<div class="btns"><button class="btn primary" onclick="confirmQ(${i})">استلمت</button><button class="btn" onclick="notReceived()">لم يصلني</button></div>`;
+  }
+  $("sheet").innerHTML = html;
+  $("scrim").style.display="block";
+  requestAnimationFrame(()=>$("sheet").classList.add("open"));
+}
+function closeSheet(){ $("sheet").classList.remove("open"); $("scrim").style.display="none"; }
+function confirmQ(i){ cur.quarters[i].confirmed = true; openSheet(i); toast("شكرًا، تم تسجيل تأكيد الاستلام"); }
+function notReceived(){ closeSheet(); toast("تم فتح طلب متابعة، وسيتواصل معك فريق المالية"); }
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
+
+document.addEventListener("click", e=>{
+  const c = e.target.closest(".chip"); if(c){ cur = projects.find(p=>p.id===c.dataset.id); render(); return; }
+  const q = e.target.closest(".q"); if(q){ openSheet(+q.dataset.i); return; }
+  const n = e.target.closest("nav button"); if(n){
+    document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b===n));
+    document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id==="v-"+n.dataset.v));
+    window.scrollTo(0,0);
+  }
+});
+$("scrim").addEventListener("click", closeSheet);
+render();
+</script>
+</body>
+</html>
