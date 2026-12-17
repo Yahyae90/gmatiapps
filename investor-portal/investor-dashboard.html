@@ -23,7 +23,7 @@ body{
 }
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
 .num{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.lat{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;letter-spacing:.14em}
+.lat{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
 
 /* ===== column ===== */
 .col{width:min(100%,390px);margin:0 auto;background:var(--paper);min-height:100dvh;position:relative}
@@ -33,26 +33,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .mast{padding:22px 20px 0}
 .mast-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .mast .brand{font-size:21px;font-weight:700;line-height:1.3}
-.mast .lat{font-size:9.5px;color:var(--muted);white-space:nowrap;padding-top:4px}
+.mast .lat{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:4px}
 .mast-sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:2px}
 .mast-sub .who{font-size:13.5px;color:var(--muted)}
 .mast-sub .who b{color:var(--ink);font-weight:600}
-.demo{font-size:11px;color:var(--muted);border:1px solid var(--line-strong);padding:0 7px;border-radius:2px;line-height:1.9}
+.demo{font-size:12px;color:var(--muted);border:1px solid var(--line-strong);padding:0 7px;border-radius:2px;line-height:1.9}
 .rule-thick{height:3px;background:var(--ink);margin-top:14px}
 .rule-thin{height:1px;background:var(--brick);margin-top:3px}
 
 /* ===== project switcher ===== */
-.switcher{padding:18px 20px 0}
-.switcher .lbl{font-size:12px;color:var(--muted);margin-bottom:8px}
+.switcher{padding:14px 20px 0}
+.switcher .lbl{font-size:12px;color:var(--muted);margin-bottom:6px}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--surface)}
 .seg button{padding:10px 8px 9px;text-align:center;line-height:1.45;border-inline-start:1px solid var(--ink);min-height:56px}
 .seg button:first-child{border-inline-start:0}
 .seg .p-name{display:block;font-weight:600;font-size:14.5px}
-.seg .p-cur{display:block;font-size:11.5px;color:var(--muted)}
+.seg .p-cur{display:block;font-size:12px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 .seg button[aria-pressed="true"] .p-cur{color:var(--line)}
 .seg button[aria-pressed="true"] .p-name::after{content:"";display:block;width:22px;height:2px;background:var(--brick);margin:4px auto 0}
-.no-sum{font-size:12px;color:var(--muted);margin-top:8px;display:flex;gap:6px;align-items:baseline}
+.no-sum{font-size:12px;color:var(--muted);margin:14px 20px 0;display:flex;gap:6px;align-items:baseline}
 .no-sum::before{content:"§";color:var(--brick);font-weight:700}
 
 /* ===== sections ===== */
@@ -61,45 +61,39 @@ section{padding:26px 20px 0}
 .sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--ink);padding-bottom:7px}
 .sec-head .no{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--brick);font-weight:600}
 .sec-head h2{font-size:15.5px;font-weight:700}
-.sec-head .tail{margin-inline-start:auto;font-size:11.5px;color:var(--muted)}
+.sec-head .tail{margin-inline-start:auto;font-size:12px;color:var(--muted)}
 
-/* capital block */
-.capital{padding-top:16px}
-.capital .cap-lbl{font-size:12.5px;color:var(--muted)}
-.capital .cap-val{font-size:38px;font-weight:600;line-height:1.25;display:flex;align-items:baseline;gap:8px}
-.capital .cap-val .cur{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:500;color:var(--muted)}
-.capital .cap-note{font-size:12.5px;color:var(--muted)}
-.shares{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border-top:1px solid var(--line)}
-.shares>div{padding:12px 0 2px}
-.shares>div+div{border-inline-start:1px solid var(--line);padding-inline-start:16px}
-.shares .s-lbl{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}
-.shares .s-val{font-size:24px;font-weight:600;line-height:1.3;text-align:right}
-
-/* approved split */
-.split{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
-.split h3{font-size:13.5px;font-weight:600;margin-bottom:10px}
-.split-bar{display:flex;height:10px;border:1px solid var(--ink);border-radius:2px;overflow:hidden}
-.split-bar .b-paid{background:var(--ok)}
-.split-bar .b-wait{background:var(--warn-bg)}
-.split-rows{margin-top:10px}
-.split-row{display:flex;align-items:baseline;gap:8px;padding:5px 0;font-size:13.5px}
-.split-row .sw{width:10px;height:10px;flex:none;align-self:center;border:1px solid var(--ink)}
+/* hero: capital, shares, paid / pending */
+.hero-sec{padding-top:18px}
+.capital .cap-lbl{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.capital .cap-lbl .tail{font-size:12px}
+.capital .cap-val{font-size:44px;font-weight:600;line-height:1.2;display:flex;align-items:baseline;gap:8px}
+.capital .cap-val .cur{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:16px;font-weight:500;color:var(--muted)}
+.capital .cap-meta{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:2px}
+.capital .cap-meta b{color:var(--ink);font-weight:600}
+.tiles{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.tiles>div{padding:10px 0 9px;min-width:0}
+.tiles>div+div{border-inline-start:1px solid var(--line);padding-inline-start:14px}
+.tiles .t-lbl{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.tiles .sw{width:9px;height:9px;flex:none;border:1px solid var(--ink)}
 .sw.paid{background:var(--ok)} .sw.wait{background:var(--warn-bg)}
-.split-row .amt{margin-right:auto;font-weight:600;font-size:15px}
-.split-row .cur{color:var(--muted);font-size:12px}
+.tiles .t-val{font-size:19px;font-weight:600;line-height:1.4;white-space:nowrap}
+.tiles .t-val .cur{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:12px;font-weight:400;color:var(--muted);margin-inline-start:5px}
+.tiles .t-val.none{font-size:14px;font-weight:500;color:var(--muted);line-height:1.9}
 
 /* next payment */
-.next{margin-top:16px;border:1px solid var(--ink);border-radius:3px;background:var(--surface);padding:16px 16px 14px;position:relative}
+.next{margin-top:12px;border:1px solid var(--ink);border-radius:3px;background:var(--surface);padding:12px 16px 12px;position:relative}
 .next::before{content:"";position:absolute;inset-inline-start:-1px;top:-1px;bottom:-1px;width:4px;background:var(--brick);border-radius:3px 0 0 3px}
 .next.plain::before{background:var(--line-strong)}
 .next .n-top{display:flex;align-items:center;gap:10px}
+.next .n-ttl{font-size:14px;font-weight:700}
 .next .n-lbl{font-size:12.5px;color:var(--muted)}
-.chip{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.9;padding:0 9px;border-radius:2px;white-space:nowrap}
+.chip{display:inline-block;font-size:12px;font-weight:600;line-height:1.9;padding:0 9px;border-radius:2px;white-space:nowrap}
 .chip.ok{color:var(--ok);background:var(--ok-bg)}
 .chip.warn{color:var(--warn);background:var(--warn-bg)}
 .chip.loss{color:var(--loss);background:var(--loss-bg)}
 .chip.neutral{color:var(--muted);background:var(--paper);border:1px solid var(--line-strong);line-height:1.75}
-.next .n-amt{font-size:32px;font-weight:600;line-height:1.35;margin-top:4px;display:flex;align-items:baseline;gap:8px}
+.next .n-amt{font-size:32px;font-weight:600;line-height:1.3;margin-top:2px;display:flex;align-items:baseline;gap:8px}
 .next .n-amt .cur{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;color:var(--muted);font-weight:500}
 .next .n-dates{margin-top:6px;font-size:13.5px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:3px}
 .next .n-dates .row{display:flex;justify-content:space-between;gap:12px}
@@ -112,24 +106,29 @@ section{padding:26px 20px 0}
 .qchart{margin:16px 0 4px}
 .qchart figcaption{font-size:12px;color:var(--muted);margin-bottom:6px}
 .qchart svg{display:block;width:100%;height:auto;overflow:visible}
-.qchart text{direction:ltr;unicode-bidi:plaintext;font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink)}
-.qchart text.q{fill:var(--muted);font-size:10.5px}
+.qchart text{direction:ltr;unicode-bidi:plaintext;font-family:"IBM Plex Mono",monospace;font-size:13px;fill:var(--ink)}
+.qchart text.q{fill:var(--muted);font-size:13px}
 .qchart text.ar{direction:rtl;font-family:"IBM Plex Sans Arabic",sans-serif;fill:var(--muted)}
-/* opening balance acknowledgement */
-.ack{margin:18px 20px 0;border:1px solid var(--ink);border-radius:3px;padding:14px 16px;position:relative}
+/* opening balance acknowledgement: slim strip, expands on demand */
+.ack{margin:14px 20px 0;border:1px solid var(--warn);border-radius:3px;background:var(--warn-bg)}
 .ack:empty{display:none}
-.ack::before{content:"";position:absolute;inset-inline-start:-1px;top:-1px;bottom:-1px;width:4px;background:var(--warn)}
-.ack h3{font-size:14.5px;font-weight:700}
-.ack p{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.75}
-.ack .kv{padding:6px 0;font-size:13.5px}
-.ack .r-btns{margin-top:12px}
-.ack.done::before{background:var(--ok)}
+.ack-bar{width:100%;display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:46px;text-align:start;line-height:1.45}
+.ack-bar .a-t{font-size:13.5px;font-weight:700;color:var(--ink)}
+.ack-bar .a-t small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.ack-bar .a-go{margin-inline-start:auto;font-size:13px;font-weight:700;border:1px solid var(--ink);border-radius:3px;padding:3px 12px;background:var(--surface);white-space:nowrap}
+.ack-body{background:var(--surface);border-top:1px solid var(--warn);padding:10px 14px 14px;border-radius:0 0 3px 3px}
+.ack-body p{font-size:12.5px;color:var(--muted);line-height:1.75}
+.ack-body .kv{padding:6px 0;font-size:13.5px}
+.ack-body .r-btns{margin-top:12px}
+.ack.done{border-color:var(--ok);background:var(--ok-bg)}
+.ack.bad{border-color:var(--loss);background:var(--loss-bg)}
+.ack.done .ack-bar,.ack.bad .ack-bar{cursor:default;min-height:40px}
 /* quarters */
 .q{border-bottom:1px solid var(--line)}
 .q-head{width:100%;display:flex;align-items:center;gap:10px;padding:15px 0;text-align:start;min-height:60px}
 .q-head .q-when{line-height:1.45}
 .q-head .q-name{font-weight:600;font-size:15px;display:block}
-.q-head .q-sub{font-size:11.5px;color:var(--muted);display:block}
+.q-head .q-sub{font-size:12px;color:var(--muted);display:block}
 .q-head .q-amt{margin-inline-start:auto;text-align:end;line-height:1.4}
 .q-head .q-amt .v{font-weight:600;font-size:16.5px;display:block}
 .q-head .q-amt .v.neg{color:var(--loss)}
@@ -144,7 +143,7 @@ section{padding:26px 20px 0}
 .step.final::before{background:var(--brick);border-color:var(--brick)}
 .step.deduct::before{border-color:var(--brick)}
 .step .st-lbl{font-size:13.5px}
-.step .st-lbl small{display:block;color:var(--muted);font-size:11.5px;line-height:1.5}
+.step .st-lbl small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
 .step .st-amt{margin-right:auto;font-weight:600;font-size:15px;white-space:nowrap}
 .step.deduct .st-amt{color:var(--loss)}
 .step.final{border-bottom:0;border-top:1px solid var(--ink);margin-top:2px;padding-top:11px}
@@ -176,12 +175,12 @@ section{padding:26px 20px 0}
 .led-row .l-sub{font-size:12px;color:var(--muted);display:block}
 .led-row .l-amt{margin-right:auto;text-align:end;font-weight:600;font-size:15.5px;white-space:nowrap}
 .led-row .l-amt.neg{color:var(--loss)}
-.led-row .l-amt small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.led-row .l-amt small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 .led-total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:-1px;padding:13px 0 0;font-weight:700}
 .led-total .num{font-size:18px}
 
 .doc-row{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
-.doc-row .d-idx{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--brick);font-weight:600}
+.doc-row .d-idx{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--brick);font-weight:600}
 .doc-row .d-main{line-height:1.5}
 .doc-row .d-name{font-weight:600;font-size:14.5px;display:block}
 .doc-row .d-sub{font-size:12px;color:var(--muted);display:block}
@@ -205,14 +204,14 @@ section{padding:26px 20px 0}
 .my-req h3{font-size:13.5px;font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:6px}
 .empty{font-size:13px;color:var(--muted);padding:14px 0}
 
-.foot{padding:34px 20px 8px;font-size:11.5px;color:var(--muted);line-height:1.9;border-top:1px solid var(--line);margin:34px 20px 0;padding-inline:0}
-.foot .lat{font-size:9.5px}
+.foot{padding:34px 20px 8px;font-size:12px;color:var(--muted);line-height:1.9;border-top:1px solid var(--line);margin:34px 20px 0;padding-inline:0}
+.foot .lat{font-size:12px}
 
 /* bottom tabs */
 .tabs{position:fixed;bottom:0;inset-inline:0;margin:0 auto;width:min(100%,390px);background:var(--surface);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);z-index:30;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .tabs button{padding:10px 2px 9px;font-size:12.5px;color:var(--muted);line-height:1.4;min-height:56px;position:relative}
-.tabs button .t-no{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em}
+.tabs button .t-no{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;line-height:1.3}
 .tabs button[aria-selected="true"]{color:var(--ink);font-weight:700}
 .tabs button[aria-selected="true"]::before{content:"";position:absolute;top:-1px;inset-inline:22%;height:3px;background:var(--brick)}
 
@@ -240,7 +239,7 @@ section{padding:26px 20px 0}
   <header class="mast">
     <div class="mast-top">
       <div class="brand">بوابة الممولين</div>
-      <div class="lat">ZAIN LIBYA · MATIN ALGERIA</div>
+      <div class="lat">ZAIN · MATIN</div>
     </div>
     <div class="mast-sub">
       <div class="who">حساب الممول · <b>أحمد سالم</b></div>
@@ -263,44 +262,25 @@ section{padding:26px 20px 0}
         <span class="p-cur">الجزائر · بالدولار الأمريكي ($)</span>
       </button>
     </div>
-    <p class="no-sum">كل مشاركة تُعرض بعملتها وحدها؛ لا تُجمع العملتان ولا تُحوَّل إحداهما إلى الأخرى.</p>
   </div>
 
   <main>
     <!-- ============ HOME ============ -->
     <div class="panel active" id="panel-home" role="tabpanel">
       <div class="ack" id="ack"></div>
-      <section>
-        <div class="sec-head"><span class="no">01</span><h2>المشاركة</h2><span class="tail" id="cap-tail"></span></div>
+      <section class="hero-sec">
         <div class="capital">
-          <div class="cap-lbl">رأس المال القائم</div>
+          <div class="cap-lbl"><span>رأس المال القائم</span><span class="tail" id="cap-tail"></span></div>
           <div class="cap-val"><span class="num" id="cap-val"></span><span class="cur" id="cap-cur"></span></div>
-          <div class="cap-note" id="cap-note"></div>
+          <div class="cap-meta">حصة الممولين من صافي ربح المشروع <b class="num" id="share-pool"></b> · نسبتك منها <b class="num" id="share-mine"></b></div>
         </div>
-        <div class="shares">
-          <div>
-            <div class="s-lbl">حصة الممولين من صافي ربح المشروع</div>
-            <div class="s-val num" id="share-pool"></div>
-          </div>
-          <div>
-            <div class="s-lbl">نسبتك أنت من حصة الممولين</div>
-            <div class="s-val num" id="share-mine"></div>
-          </div>
-        </div>
-        <div class="split">
-          <h3>الأرباح المعتمدة حتى اليوم</h3>
-          <div class="split-bar" id="split-bar" aria-hidden="true"></div>
-          <div class="split-rows" id="split-rows"></div>
-        </div>
-      </section>
-
-      <section>
-        <div class="sec-head"><span class="no">02</span><h2>الدفعة القادمة</h2></div>
+        <div class="tiles" id="tiles"></div>
         <div id="next-box"></div>
       </section>
+      <p class="no-sum">كل مشاركة تُعرض بعملتها وحدها؛ لا تُجمع العملتان ولا تُحوَّل إحداهما إلى الأخرى.</p>
 
       <section>
-        <div class="sec-head"><span class="no">03</span><h2>سجل الأرباع</h2><span class="tail">اضغط الربع لعرض سلسلة الحساب</span></div>
+        <div class="sec-head"><span class="no">01</span><h2>سجل الأرباع</h2><span class="tail">اضغط الربع لعرض سلسلة الحساب</span></div>
         <figure class="qchart" aria-label="نصيبك من نتيجة كل ربع قبل خصم الخسائر المرحّلة">
           <figcaption>نصيبك من نتيجة كل ربع، قبل خصم الخسائر المرحّلة</figcaption>
           <div id="qchart"></div>
@@ -392,7 +372,7 @@ var DATA = {
       state: "deferred", chip: "مؤجل الصرف", chipClass: "warn",
       amount: "22,650", label: "صافي نصيبك عن الربع الثالث 2026",
       oldDate: "31 أكتوبر 2026", newDate: "15 يناير 2027",
-      note: "اعتُمد المبلغ وأُجّل صرفه إلى الموعد الجديد. سيصلك إشعار عند تنفيذ الصرف، ويظهر إثبات الصرف هنا."
+      note: "اعتُمد المبلغ وأُجّل صرفه. يصلك إشعار عند التنفيذ، ويظهر إثبات الصرف هنا."
     },
     chart: [["Q1",46956.522,"46,956.522"],["Q2",-12000,"−12,000"],["Q3",34650,"34,650"],["Q4",null,"قيد الاحتساب"]],
     quarters: [
@@ -490,6 +470,7 @@ var ACK = {
   oran:{rows:[["رأس المال القائم","50,000"],["أرباح مدفوعة قبل الانتقال","3,069"],["خسارة مرحّلة","0"]], until:"14 يناير 2027"}
 };
 var acks = {};
+var ackOpen = false;
 var current = "west";
 var receipts = {};   /* quarter id -> "ok" | "bad" */
 var requests = [];
@@ -507,47 +488,52 @@ function render(){
   el("cap-tail").textContent = d.project + " · " + d.company;
   el("cap-val").textContent = d.capital;
   el("cap-cur").textContent = d.cur;
-  el("cap-note").textContent = d.capitalNote;
   el("share-pool").textContent = d.poolShare;
   el("share-mine").textContent = d.myShare;
 
-  var total = d.paid + d.wait;
-  var paidPct = total ? (d.paid/total*100) : 100;
-  el("split-bar").innerHTML =
-    '<div class="b-paid" style="width:'+paidPct+'%"></div>' +
-    (d.wait>0 ? '<div class="b-wait" style="width:'+(100-paidPct)+'%"></div>' : "");
-  el("split-rows").innerHTML =
-    '<div class="split-row"><span class="sw paid"></span>مدفوع لك فعلًا' +
-      '<span class="amt num">'+d.paidStr+'</span><span class="cur">'+d.cur+'</span></div>' +
-    '<div class="split-row"><span class="sw wait"></span>معتمد بانتظار الصرف' +
-      '<span class="amt num">'+d.waitStr+'</span><span class="cur">'+d.cur+'</span></div>';
+  el("tiles").innerHTML =
+    '<div><div class="t-lbl"><i class="sw paid"></i>مدفوع لك فعلًا</div>' +
+      '<div class="t-val"><span class="num">'+d.paidStr+'</span><span class="cur">'+d.cur+'</span></div></div>' +
+    '<div><div class="t-lbl"><i class="sw wait"></i>معتمد بانتظار الصرف</div>' +
+      (d.wait>0 ? '<div class="t-val"><span class="num">'+d.waitStr+'</span><span class="cur">'+d.cur+'</span></div>'
+                : '<div class="t-val none">لا شيء</div>') + '</div>';
 
-  /* opening balance */
-  var a = ACK[current], st0 = acks[current];
-  el("ack").className = "ack" + (st0==="ok" ? " done" : "");
-  el("ack").innerHTML = st0==="ok"
-    ? '<h3>أقررت الرصيد الافتتاحي</h3><p>سُجّل إقرارك بالأرصدة المنقولة إلى المنظومة لمشاركة «'+esc(d.project)+'».</p>'
-    : '<h3>'+(st0==="bad"?'سُجّل اعتراضك على الرصيد الافتتاحي':'راجِع رصيدك الافتتاحي')+'</h3>' +
-      '<p>'+(st0==="bad"?'ستراجع الإدارة الأرصدة مع المستندات وتتواصل معك. لا يُعتمد الرصيد حتى يُحسم الاعتراض.':'الأرصدة المنقولة من السجلات السابقة إلى المنظومة. أقرّها أو اعترض قبل <b>'+a.until+'</b>؛ بعدها تُعتمد كما هي.')+'</p>' +
-      a.rows.map(function(r){ return '<div class="kv"><span class="k">'+r[0]+'</span><span class="v"><span class="num">'+r[1]+'</span> '+d.cur+'</span></div>'; }).join("") +
-      (st0 ? '' : '<div class="r-btns"><button data-ack="ok">أقرّ بصحتها</button><button data-ack="bad">لدي اعتراض</button></div>');
+  /* opening balance: slim strip above the capital, details on demand */
+  var a = ACK[current], st0 = acks[current], box = el("ack");
+  if(st0==="ok"){
+    box.className = "ack done";
+    box.innerHTML = '<div class="ack-bar"><span class="a-t">أقررت الرصيد الافتتاحي<small>سُجّل إقرارك بالأرصدة المنقولة إلى المنظومة.</small></span></div>';
+  } else if(st0==="bad"){
+    box.className = "ack bad";
+    box.innerHTML = '<div class="ack-bar"><span class="a-t">سُجّل اعتراضك على الرصيد الافتتاحي<small>ستراجعه الإدارة مع المستندات، ولا يُعتمد الرصيد حتى يُحسم.</small></span></div>';
+  } else {
+    box.className = "ack";
+    box.innerHTML =
+      '<button class="ack-bar" data-ack-toggle aria-expanded="'+(ackOpen?'true':'false')+'">' +
+        '<span class="a-t">راجِع رصيدك الافتتاحي<small>أقرّه أو اعترض قبل '+a.until+'</small></span>' +
+        '<span class="a-go">'+(ackOpen?'إخفاء':'مراجعة')+'</span></button>' +
+      (ackOpen ? '<div class="ack-body"><p>الأرصدة المنقولة من السجلات السابقة إلى المنظومة لمشاركة «'+esc(d.project)+'». بعد <b>'+a.until+'</b> تُعتمد كما هي.</p>' +
+        a.rows.map(function(r){ return '<div class="kv"><span class="k">'+r[0]+'</span><span class="v"><span class="num">'+r[1]+'</span> '+d.cur+'</span></div>'; }).join("") +
+        '<div class="r-btns"><button data-ack="ok">أقرّ بصحتها</button><button data-ack="bad">لدي اعتراض</button></div></div>' : '');
+  }
 
   /* 02 next payment */
   var n = d.next, html = "";
   if(n.state === "deferred"){
     html = '<div class="next">' +
-      '<div class="n-top"><span class="n-lbl">'+esc(n.label)+'</span>' +
+      '<div class="n-top"><span class="n-ttl">الدفعة القادمة</span>' +
       '<span class="chip '+n.chipClass+'" style="margin-inline-start:auto">'+esc(n.chip)+'</span></div>' +
       '<div class="n-amt"><span class="num">'+n.amount+'</span><span class="cur">'+d.cur+'</span></div>' +
+      '<div class="n-lbl">'+esc(n.label)+'</div>' +
       '<div class="n-dates">' +
         '<div class="row"><span class="k">موعد الصرف الأصلي</span><span class="old">'+esc(n.oldDate)+'</span></div>' +
         '<div class="row"><span class="k">موعد الصرف الجديد</span><span class="new">'+esc(n.newDate)+'</span></div>' +
       '</div><p class="n-note">'+esc(n.note)+'</p></div>';
   } else {
     html = '<div class="next plain">' +
-      '<div class="n-top"><span class="n-lbl">'+esc(n.label)+'</span>' +
+      '<div class="n-top"><span class="n-ttl">الدفعة القادمة</span>' +
       '<span class="chip '+n.chipClass+'" style="margin-inline-start:auto">'+esc(n.chip)+'</span></div>' +
-      '<p class="n-note" style="margin-top:10px">'+esc(n.note)+'</p></div>';
+      '<p class="n-note" style="margin-top:6px">'+esc(n.note)+'</p></div>';
   }
   el("next-box").innerHTML = html;
 
@@ -561,7 +547,7 @@ function render(){
       body += '<div class="chain">' + q.chain.map(function(s){
         return '<div class="step '+(s.cls||"")+'"><div class="st-lbl">'+esc(s.lbl)+
           (s.sub ? '<small>'+esc(s.sub)+'</small>' : '') +
-          '</div><div class="st-amt num">'+esc(s.amt)+' <span style="font-family:\'IBM Plex Sans Arabic\';font-size:11px;color:var(--muted);font-weight:400">'+d.cur+'</span></div></div>';
+          '</div><div class="st-amt num">'+esc(s.amt)+' <span style="font-family:\'IBM Plex Sans Arabic\';font-size:12px;color:var(--muted);font-weight:400">'+d.cur+'</span></div></div>';
       }).join("") + '</div>';
     }
     body += '<p class="q-meta">'+q.meta+'</p>';
@@ -664,8 +650,9 @@ el("seg-west").addEventListener("click", function(){ current="west"; render(); }
 el("seg-oran").addEventListener("click", function(){ current="oran"; render(); });
 
 document.addEventListener("click", function(e){
+  if(e.target.closest("[data-ack-toggle]")){ ackOpen = !ackOpen; render(); return; }
   var ak = e.target.closest("[data-ack]");
-  if(ak){ acks[current] = ak.getAttribute("data-ack"); render(); return; }
+  if(ak){ acks[current] = ak.getAttribute("data-ack"); ackOpen = false; render(); return; }
   var t = e.target.closest("[data-toggle],[data-receipt],[data-proof],[data-doc]");
   if(!t) return;
   var d = DATA[current];

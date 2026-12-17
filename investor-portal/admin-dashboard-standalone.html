@@ -37,23 +37,29 @@
   a{color:inherit}
   :focus-visible{outline:2px solid var(--brick);outline-offset:2px}
 
-  .layout{display:grid;grid-template-columns:208px 1fr;max-width:1440px;margin:0 auto;min-height:100vh}
+  .layout{display:grid;grid-template-columns:232px 1fr;max-width:1440px;margin:0 auto;min-height:100vh}
   /* ---------- rail ---------- */
   .rail{border-inline-end:1px solid var(--hair2);padding:28px 22px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:26px}
   .rail .mark{font-size:19px;font-weight:700;line-height:1.35}
   .rail .mark small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:4px}
   .rail nav{display:flex;flex-direction:column}
-  .rail nav a{display:flex;gap:10px;align-items:baseline;text-decoration:none;padding:8px 0;border-top:1px solid var(--hair);font-size:14px;min-height:36px}
+  .rail nav a{display:flex;gap:10px;align-items:baseline;text-decoration:none;padding:9px 10px 9px 0;border-top:1px solid var(--hair);font-size:14.5px;min-height:44px;
+    border-inline-start:3px solid transparent;padding-inline-start:10px;margin-inline-start:-13px}
   .rail nav a:last-child{border-bottom:1px solid var(--hair)}
-  .rail nav a .n{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--brick)}
+  .rail nav a .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--brick)}
   .rail nav a:hover{color:var(--brick)}
+  .rail nav a.on{font-weight:700;border-inline-start-color:var(--brick);background:#F7F6F2}
+  .rail .snap{border:1px solid var(--ink);border-radius:3px;padding:10px 12px;line-height:1.5}
+  .rail .snap span{display:block;font-size:12px;color:var(--muted)}
+  .rail .snap b{display:block;font-size:16px;font-weight:700}
+  .rail .snap small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
   .rail .foot{margin-top:auto;font-size:12px;color:var(--muted);border-top:2px solid var(--ink);padding-top:10px}
-  .badge{display:inline-block;background:var(--brick);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:11px;padding:0 6px;border-radius:2px;margin-inline-start:auto;line-height:1.7}
+  .badge{display:inline-block;background:var(--brick);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;padding:0 6px;border-radius:2px;margin-inline-start:auto;line-height:1.7}
 
   main{padding:34px 44px 70px;min-width:0}
   /* ---------- masthead ---------- */
   .mast{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:20px}
-  .mast .kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted);direction:ltr;text-align:right}
+  .mast .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--muted);direction:ltr;text-align:right}
   .mast h1{margin:6px 0 4px;font-size:44px;font-weight:700;line-height:1.15;letter-spacing:-.01em}
   .mast .sub{color:var(--muted);font-size:14.5px}
   .mast .sub b{color:var(--ink);font-weight:600}
@@ -69,7 +75,7 @@
   .sec-head{display:flex;align-items:baseline;gap:14px;border-top:2.5px solid var(--ink);padding-top:12px;margin-bottom:20px;flex-wrap:wrap}
   .sec-head .no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--brick);font-weight:600}
   .sec-head h2{margin:0;font-size:23px;font-weight:700}
-  .sec-head .en{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);direction:ltr}
+  .sec-head .en{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--muted);direction:ltr}
   .sec-head .note{margin-inline-start:auto;font-size:13px;color:var(--muted)}
 
   /* ---------- KPI strip ---------- */
@@ -95,6 +101,7 @@
   .legend .li{display:flex;align-items:center;gap:8px}
   .sw{width:22px;height:10px;flex:none}
   .sw.approved{background:var(--ink)} .sw.redemption{background:var(--brick)} .sw.estimate{background:var(--hair2)}
+  .sw.pending,.bar .b-pending{background:repeating-linear-gradient(135deg,#fff 0 4px,var(--warn) 4px 5.5px);box-shadow:inset 0 0 0 1.5px var(--warn)}
   .legend .tot{color:var(--muted)}
   .month{display:grid;grid-template-columns:96px 1fr 118px;gap:16px;align-items:center;padding:9px 0;border-top:1px solid var(--hair)}
   .month .mname{font-weight:600;font-size:14.5px}
@@ -105,7 +112,7 @@
   .month .mtot{text-align:left;font-size:16px;font-weight:600}
   .month .mbreak{grid-column:2/4;font-size:12.5px;color:var(--muted);margin-top:-4px}
   .axis{display:grid;grid-template-columns:96px 1fr 118px;gap:16px;margin-top:6px}
-  .axis .scale{position:relative;height:18px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);direction:ltr}
+  .axis .scale{position:relative;height:18px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);direction:ltr}
   .axis .scale span{position:absolute;transform:translateX(-50%)}
   .axis .scale span:first-child{transform:none}
   .axis .scale span:last-child{transform:translateX(-100%)}
@@ -116,6 +123,10 @@
   .due .row .d{font-size:14px}
   .due .row .v{font-size:18px;font-weight:600}
   .due .row.hot .v{color:var(--brick)}
+  .due .row.late{border:1px solid var(--brick);background:var(--loss-bg);padding:10px 12px;border-radius:3px;margin-bottom:6px;display:block}
+  .due .row.late .d{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;color:var(--brick)}
+  .due .row.late small{display:block;font-size:12.5px;color:var(--ink);margin-top:2px}
+  .due .row .d small{display:block;font-size:12px;color:var(--muted)}
 
   /* ---------- two-col ---------- */
   .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:44px}
@@ -189,6 +200,14 @@
   .sim .warn-line{display:none;background:var(--loss-bg);color:var(--loss);font-weight:600;font-size:14px;padding:10px 14px;border-radius:2px;margin-top:14px}
   .sim .warn-line.on{display:block}
   .sim .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+  .sim-table{margin-top:18px}
+  .sim-table h4{margin:0 0 2px;font-size:14.5px}
+  .sim-table th.r,.sim-table td.r{text-align:left}
+  .sim-table td{padding:8px 10px;font-size:14px}
+  .sim-table td:first-child,.sim-table th:first-child{padding-inline-start:0}
+  .sim-table tr.new td{font-weight:700;border-top:1.5px solid var(--ink)}
+  .sim-table tr.rest td{color:var(--muted)}
+  .sim-table .down{color:var(--brick)}
 
   footer{margin-top:64px;border-top:3px solid var(--ink);padding-top:16px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
@@ -199,7 +218,7 @@
     transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto;padding:28px 30px 40px;border-inline-start:2px solid var(--ink)}
   .drawer.on{transform:translateX(0)}
   .drawer .close{position:absolute;top:18px;inset-inline-end:20px;border:1px solid var(--hair2);background:transparent;width:38px;height:38px;border-radius:3px;font-size:17px;line-height:1}
-  .drawer .d-kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);direction:ltr;text-align:right}
+  .drawer .d-kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--muted);direction:ltr;text-align:right}
   .drawer h3{margin:6px 0 2px;font-size:27px;font-weight:700}
   .drawer .d-proj{color:var(--muted);font-size:14px;margin-bottom:8px}
   .d-sec{border-top:2px solid var(--ink);margin-top:24px;padding-top:12px}
@@ -221,7 +240,9 @@
     .layout{grid-template-columns:1fr}
     .rail{position:static;height:auto;padding:20px 20px 14px;border-inline-end:0;border-bottom:1px solid var(--hair2);gap:14px}
     .rail nav{flex-direction:row;flex-wrap:wrap;gap:0 18px}
-    .rail nav a{border-top:0;padding:6px 0}
+    .rail nav a{border-top:0;padding:6px 0;margin-inline-start:0;border-inline-start:0;min-height:40px}
+    .rail nav a.on{background:transparent;box-shadow:inset 0 -2px 0 var(--brick)}
+    .rail .snap{display:none}
     .rail nav a:last-child{border-bottom:0}
     .rail .foot{display:none}
     main{padding:24px 20px 56px}
@@ -246,7 +267,7 @@
     .fin-table td::before{content:attr(data-lab);color:var(--muted);font-size:12.5px;font-weight:500;text-align:right}
     .fin-table td:first-child::before{content:""}
     .matrix th,.matrix td{padding:9px 5px;font-size:13.5px}
-    .tag{font-size:11.5px;padding:1px 6px}
+    .tag{font-size:12px;padding:1px 6px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -265,6 +286,7 @@
       <a href="#projects"><span class="n">06</span>المشاريع</a>
       <a href="#simulator"><span class="n">07</span>المحاكي</a>
     </nav>
+    <div class="snap"><span>تاريخ اللقطة</span><b>4 يناير 2027</b><small>نوافذ الاستحقاق تُحتسب من هذا التاريخ</small></div>
     <div class="foot">بيانات تجريبية للعرض والتصميم، وليست حسابات حقيقية. العملتان منفصلتان تمامًا: لا جمع ولا تحويل بينهما.</div>
   </aside>
 
@@ -273,7 +295,7 @@
       <div>
         <div class="kicker">FINANCIERS PORTAL — OWNER DASHBOARD</div>
         <h1>لوحة الإدارة</h1>
-        <div class="sub">حتى <b>4 يناير 2027</b> · الربع الرابع 2026 قيد الإغلاق · الأرباح تُحتسب شهريًا وتُعتمد وتُوزَّع كل ربع</div>
+        <div class="sub">لقطة بتاريخ <b>4 يناير 2027</b> · الربع الرابع 2026 قيد الإغلاق · الأرباح تُحتسب شهريًا وتُعتمد وتُوزَّع كل ربع</div>
       </div>
       <div class="toggle-wrap">
         <div class="toggle" role="group" aria-label="عملة العرض">
@@ -303,7 +325,7 @@
         </div>
         <div class="due">
           <h3>المستحق قريبًا</h3>
-          <div class="cap">مبالغ تراكمية من 1 يناير 2027، وتشمل المعتمد والمجدول فقط — دون التقدير الداخلي.</div>
+          <div class="cap">مبالغ تراكمية من تاريخ اللقطة (4 يناير 2027) بحسب تواريخ الاستحقاق الفعلية: المعتمد والمجدول فقط، دون التقدير الداخلي ودون ما ينتظر اعتمادك.</div>
           <div id="dueRows"></div>
         </div>
       </div>
@@ -379,7 +401,8 @@
           </div>
           <div class="sim-out" id="simOut"></div>
           <div class="warn-line" id="simWarn"></div>
-          <div class="note">النسب تُحسب من رأس مال المشروع بعد الإضافة. حصة الممولين من صافي ربح المشروع لا تتغير؛ الذي يتغير هو توزيعها بين الممولين.</div>
+          <div class="sim-table" id="simTable"></div>
+          <div class="note">النسب هنا نسبة رأس المال من تمويل المشروع قبل الإضافة وبعدها، وهي مؤشر للتخفيف فقط؛ النصيب الفعلي يُحسب بالنُّمَر عند إغلاق الربع. حصة الممولين من صافي ربح المشروع لا تتغير، والمحاكاة لا تعدّل أي عقد.</div>
         </div>
       </section>
     </div>
@@ -409,24 +432,29 @@ var DATA = {
       {lab:"استرداد مجدول", val:1150000, sub:"خلال النصف الأول من 2027"},
       {lab:"حالات تحتاج متابعة", val:6, plain:true, alert:true, sub:"اعتمادات وبلاغات استلام"}
     ],
-    flows: [
-      {m:"يناير", y:"2027", approved:312450, redemption:150000, estimate:0},
-      {m:"فبراير", y:"2027", approved:0, redemption:250000, estimate:95000},
-      {m:"مارس", y:"2027", approved:173800, redemption:0, estimate:40000},
-      {m:"أبريل", y:"2027", approved:0, redemption:400000, estimate:210000},
-      {m:"مايو", y:"2027", approved:0, redemption:0, estimate:60000},
-      {m:"يونيو", y:"2027", approved:0, redemption:350000, estimate:185000}
+    moves: [
+      {date:"2027-01-08", kind:"approved", amount:84200, label:"أرباح الربع الثالث — إنشاء أبراج الجنوب (دفعة أولى)"},
+      {date:"2027-01-15", kind:"approved", amount:60000, label:"أرباح الربع الثالث المؤجلة — صيانة مواقع الغرب"},
+      {date:"2027-01-20", kind:"approved", amount:168250, label:"أرباح الربع الثالث — إنشاء أبراج الجنوب (دفعة ثانية)"},
+      {date:"2027-01-25", kind:"redemption", amount:150000, label:"استرداد رأس مال — إنشاء أبراج الجنوب"},
+      {date:"2027-02-28", kind:"redemption", amount:250000, label:"استرداد رأس مال — خالد المنصوري", needs:"q2"},
+      {date:"2026-10-31", kind:"approved", amount:173800, label:"أرباح الربع الثالث — صيانة مواقع الشرق", defer:{q:"q3", to:"2027-03-12"}},
+      {date:"2027-04-15", kind:"redemption", amount:400000, label:"استرداد رأس مال — صيانة مواقع الشرق"},
+      {date:"2027-06-20", kind:"redemption", amount:350000, label:"استرداد رأس مال — إنشاء أبراج الجنوب"},
+      {date:"2027-02-28", kind:"estimate", amount:95000}, {date:"2027-03-31", kind:"estimate", amount:40000},
+      {date:"2027-04-30", kind:"estimate", amount:210000}, {date:"2027-05-31", kind:"estimate", amount:60000},
+      {date:"2027-06-30", kind:"estimate", amount:185000}
     ],
-    due: [[7,84200],[30,462450],[60,712450],[90,886250]],
     queue: [
       {id:"q1", type:"إغلاق شهر", title:"اعتماد احتساب نوفمبر 2026 — إنشاء أبراج الجنوب",
        meta:"أرسله المحاسب في 2 يناير 2027 · صافي ربح الشهر قبل التوزيع", amount:96400, amountLab:"صافي ربح الشهر"},
       {id:"q2", type:"استرداد", title:"طلب استرداد رأس مال — خالد المنصوري",
-       meta:"إنشاء أبراج الجنوب · يستحق في 28 فبراير 2027 حسب العقد", amount:250000, amountLab:"مبلغ الاسترداد"},
+       meta:"إنشاء أبراج الجنوب · يستحق في 28 فبراير 2027 حسب العقد · يدخل جدول التدفقات بعد اعتمادك", amount:250000, amountLab:"مبلغ الاسترداد"},
       {id:"q3", type:"تأجيل صرف", title:"تأجيل صرف أرباح الربع الثالث — صيانة مواقع الشرق",
-       meta:"من 31 أكتوبر 2026 إلى 12 مارس 2027 · يُبلَّغ الممولون بعد الاعتماد", amount:173800, amountLab:"إجمالي المؤجل"},
+       meta:"من 31 أكتوبر 2026 إلى 12 مارس 2027 · المبلغ متجاوز لموعده حتى يُعتمد التأجيل، ويُبلَّغ الممولون بعده", amount:173800, amountLab:"إجمالي المؤجل"},
       {id:"q4", type:"مشاركة جديدة", title:"مشاركة جديدة — سارة الحداد في إنشاء أبراج الجنوب",
-       meta:"عقد مضاربة جديد · جرّب أثرها في المحاكي قبل الاعتماد", amount:180000, amountLab:"رأس المال الجديد"}
+       meta:"عقد مضاربة جديد · جرّب أثرها في المحاكي قبل الاعتماد", amount:180000, amountLab:"رأس المال الجديد",
+       join:{name:"سارة الحداد", project:"south"}}
     ],
     closing: [
       {project:"صيانة مواقع الغرب", org:"زين — ليبيا", months:["معتمد","معتمد","قيد المراجعة"]},
@@ -486,20 +514,20 @@ var DATA = {
       {lab:"استرداد مجدول", val:120000, sub:"خلال النصف الأول من 2027"},
       {lab:"حالات تحتاج متابعة", val:2, plain:true, alert:true, sub:"اعتمادات وبلاغات استلام"}
     ],
-    flows: [
-      {m:"يناير", y:"2027", approved:0, redemption:0, estimate:0},
-      {m:"فبراير", y:"2027", approved:0, redemption:40000, estimate:6500},
-      {m:"مارس", y:"2027", approved:38420, redemption:0, estimate:3200},
-      {m:"أبريل", y:"2027", approved:0, redemption:0, estimate:28900},
-      {m:"مايو", y:"2027", approved:0, redemption:30000, estimate:4100},
-      {m:"يونيو", y:"2027", approved:0, redemption:50000, estimate:24600}
+    moves: [
+      {date:"2027-02-18", kind:"redemption", amount:40000, label:"استرداد رأس مال — يوسف بن عمر", needs:"u2"},
+      {date:"2027-03-09", kind:"approved", amount:38420, label:"أرباح الربع الثالث — مواقع قسنطينة"},
+      {date:"2027-05-12", kind:"redemption", amount:30000, label:"استرداد رأس مال — مواقع وهران"},
+      {date:"2027-06-15", kind:"redemption", amount:50000, label:"استرداد رأس مال — مواقع قسنطينة"},
+      {date:"2027-02-28", kind:"estimate", amount:6500}, {date:"2027-03-31", kind:"estimate", amount:3200},
+      {date:"2027-04-30", kind:"estimate", amount:28900}, {date:"2027-05-31", kind:"estimate", amount:4100},
+      {date:"2027-06-30", kind:"estimate", amount:24600}
     ],
-    due: [[7,0],[30,0],[60,40000],[90,78420]],
     queue: [
       {id:"u1", type:"إغلاق شهر", title:"اعتماد احتساب ديسمبر 2026 — مواقع وهران",
        meta:"أرسله المحاسب في 3 يناير 2027 · صافي ربح الشهر قبل التوزيع", amount:41200, amountLab:"صافي ربح الشهر"},
       {id:"u2", type:"استرداد", title:"طلب استرداد رأس مال — يوسف بن عمر",
-       meta:"مواقع قسنطينة · يستحق في 18 فبراير 2027 حسب العقد", amount:40000, amountLab:"مبلغ الاسترداد"}
+       meta:"مواقع قسنطينة · يستحق في 18 فبراير 2027 حسب العقد · يدخل جدول التدفقات بعد اعتمادك", amount:40000, amountLab:"مبلغ الاسترداد"}
     ],
     closing: [
       {project:"مواقع وهران", org:"متّين — الجزائر", months:["معتمد","معتمد","قيد المراجعة"]},
@@ -550,6 +578,54 @@ function projOf(id){
   for (var i=0;i<ps.length;i++) if (ps[i].id===id) return ps[i];
   return null;
 }
+
+/* ----- dated outflows: every window and total is derived from these ----- */
+var SNAP = Date.UTC(2027,0,4), DAY = 86400000;
+var MONTHS = [["2027-01","يناير"],["2027-02","فبراير"],["2027-03","مارس"],["2027-04","أبريل"],["2027-05","مايو"],["2027-06","يونيو"]];
+var AR_M = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function ts(d){ var p = d.split("-"); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+function arDate(d){ var p = d.split("-"); return (+p[2]) + " " + AR_M[+p[1]-1] + " " + p[0]; }
+/* st: firm = counted · pending = awaiting the owner's approval · late = approved profit past its date · dropped */
+function resolveMove(mv){
+  if (mv.kind === "estimate") return {st:"estimate", date:mv.date};
+  if (mv.defer){
+    var r = state.resolved[mv.defer.q];
+    if (r === "approve") return {st:"firm", date:mv.defer.to};
+    return {st:"late", date:mv.date, to: r === "return" ? null : mv.defer.to};
+  }
+  if (mv.needs){
+    var r2 = state.resolved[mv.needs];
+    if (r2 === "approve") return {st:"firm", date:mv.date};
+    if (r2 === "return") return {st:"dropped"};
+    return {st:"pending", date:mv.date};
+  }
+  return {st:"firm", date:mv.date};
+}
+function flowModel(){
+  var d = DATA[state.cur], rows = {}, m = {
+    months: MONTHS.map(function(x){ return rows[x[0]] = {m:x[1], y:x[0].slice(0,4), approved:0, redemption:0, pending:0, estimate:0}; }),
+    win: {7:0, 30:0, 60:0, 90:0}, late: [], lateSum:0, approvedDue:0, redemptionFirm:0, pendingSum:0, estimateSum:0
+  };
+  d.moves.forEach(function(mv){
+    var r = resolveMove(mv), row;
+    if (r.st === "dropped") return;
+    if (r.st === "estimate"){ row = rows[r.date.slice(0,7)]; if (row) row.estimate += mv.amount; m.estimateSum += mv.amount; return; }
+    if (mv.kind === "approved") m.approvedDue += mv.amount;
+    if (r.st === "late"){
+      m.late.push({mv:mv, to:r.to}); m.lateSum += mv.amount;
+      if (r.to){ row = rows[r.to.slice(0,7)]; if (row) row.pending += mv.amount; m.pendingSum += mv.amount; }
+      return;
+    }
+    row = rows[r.date.slice(0,7)];
+    if (r.st === "pending"){ if (row) row.pending += mv.amount; m.pendingSum += mv.amount; return; }
+    if (mv.kind === "redemption") m.redemptionFirm += mv.amount;
+    if (row) row[mv.kind] += mv.amount;
+    var t = ts(r.date);
+    [7,30,60,90].forEach(function(n){ if (t >= SNAP && t <= SNAP + n*DAY) m.win[n] += mv.amount; });
+  });
+  return m;
+}
+
 function tagClass(s){
   if (s==="معتمد"||s==="منتظم") return "ok";
   if (s==="قيد المراجعة"||s==="بانتظار الصرف") return "warn";
@@ -559,48 +635,59 @@ function tagClass(s){
 }
 
 function renderKPIs(){
-  var d = DATA[state.cur];
+  var d = DATA[state.cur], fm = flowModel();
+  var cap = 0, cnt = 0;
+  d.projects.forEach(function(p){ cap += p.funding; cnt += p.count; });
   $("kpiNote").textContent = d.kpiNote + " · " + d.curPrep;
+  var pendRed = 0;
+  d.moves.forEach(function(mv){ if (mv.needs && !state.resolved[mv.needs]) pendRed += mv.amount; });
+  var vals = [cap, cnt, fm.approvedDue, fm.redemptionFirm, state.attention[state.cur]];
+  var subs = [null, null,
+    fm.lateSum ? "منها " + fmt(fm.lateSum) + " " + d.cur + " تجاوزت موعدها" : null,
+    pendRed ? "و " + fmt(pendRed) + " " + d.cur + " بانتظار اعتمادك" : null, null];
   $("kpiStrip").innerHTML = d.kpis.map(function(k, i){
-    var v = (i===4) ? state.attention[state.cur] : k.val;
     var val = k.plain
-      ? '<span class="num">'+fmt(v)+'</span>'
-      : '<span class="num">'+fmt(v)+'</span> <span class="cur">'+d.cur+'</span>';
+      ? '<span class="num">'+fmt(vals[i])+'</span>'
+      : '<span class="num">'+fmt(vals[i])+'</span> <span class="cur">'+d.cur+'</span>';
     return '<div class="kpi'+(k.alert?' alert':'')+'"><div class="lab">'+k.lab+'</div>'+
-           '<div class="val">'+val+'</div><div class="sub">'+k.sub+'</div></div>';
+           '<div class="val">'+val+'</div><div class="sub">'+(subs[i]||k.sub)+'</div></div>';
   }).join("");
 }
 
 function renderFlows(){
-  var d = DATA[state.cur];
-  var tot = {approved:0, redemption:0, estimate:0}, max = 0;
-  d.flows.forEach(function(f){
-    tot.approved+=f.approved; tot.redemption+=f.redemption; tot.estimate+=f.estimate;
-    max = Math.max(max, f.approved+f.redemption+f.estimate);
-  });
-  var scale = Math.ceil(max/100000)*100000 || max;
+  var d = DATA[state.cur], fm = flowModel(), max = 0;
+  fm.months.forEach(function(f){ max = Math.max(max, f.approved+f.redemption+f.pending+f.estimate); });
+  var scale = Math.ceil(max/100000)*100000 || max || 1;
+  function li(cls, lab, v){ return '<span class="li"><span class="sw '+cls+'"></span>'+lab+' <span class="tot num">'+fmt(v)+'</span> '+d.cur+'</span>'; }
   $("flowLegend").innerHTML =
-    '<span class="li"><span class="sw approved"></span>أرباح معتمدة <span class="tot num">'+fmt(tot.approved)+'</span> '+d.cur+'</span>'+
-    '<span class="li"><span class="sw redemption"></span>استرداد رأس مال <span class="tot num">'+fmt(tot.redemption)+'</span> '+d.cur+'</span>'+
-    '<span class="li"><span class="sw estimate"></span>تقدير داخلي (غير معتمد) <span class="tot num">'+fmt(tot.estimate)+'</span> '+d.cur+'</span>';
-  $("flowBars").innerHTML = d.flows.map(function(f){
-    var total = f.approved+f.redemption+f.estimate;
+    li("approved","أرباح معتمدة", fm.approvedDue - fm.lateSum) + li("redemption","استرداد رأس مال", fm.redemptionFirm) +
+    (fm.pendingSum ? li("pending","بانتظار اعتمادك", fm.pendingSum) : "") +
+    li("estimate","تقدير داخلي (غير معتمد)", fm.estimateSum);
+  $("flowBars").innerHTML = fm.months.map(function(f){
+    var total = f.approved+f.redemption+f.pending+f.estimate;
     function seg(cls,v,lab){ return v>0 ? '<i class="'+cls+'" style="width:'+(v/scale*100)+'%" title="'+lab+' '+fmt(v)+'"></i>' : ''; }
     var parts = [];
     if (f.approved) parts.push("معتمد "+fmt(f.approved));
     if (f.redemption) parts.push("استرداد "+fmt(f.redemption));
+    if (f.pending) parts.push("بانتظار اعتمادك "+fmt(f.pending));
     if (f.estimate) parts.push("تقدير داخلي "+fmt(f.estimate));
     return '<div class="month"><div class="mname">'+f.m+'<small>'+f.y+'</small></div>'+
-      '<div class="bar">'+seg("b-approved",f.approved,"أرباح معتمدة")+seg("b-redemption",f.redemption,"استرداد رأس مال")+seg("b-estimate",f.estimate,"تقدير داخلي")+'</div>'+
+      '<div class="bar">'+seg("b-approved",f.approved,"أرباح معتمدة")+seg("b-redemption",f.redemption,"استرداد رأس مال")+
+        seg("b-pending",f.pending,"بانتظار اعتمادك")+seg("b-estimate",f.estimate,"تقدير داخلي")+'</div>'+
       '<div class="mtot num">'+fmt(total)+'</div>'+
       '<div class="mbreak">'+(parts.length?parts.join(" · ")+" "+d.cur:"لا تدفقات")+'</div></div>';
   }).join("");
-  var mid = scale/2;
-  $("flowAxis").innerHTML = '<span style="left:0">0</span><span style="left:50%">'+fmt(mid)+'</span><span style="left:100%">'+fmt(scale)+' '+d.cur+'</span>';
-  $("dueRows").innerHTML = d.due.map(function(r, i){
-    return '<div class="row'+(i===0?' hot':'')+'"><span class="d">خلال <span class="num">'+r[0]+'</span> '+(r[0]===7?"أيام":"يومًا")+'</span>'+
-           '<span class="v num">'+fmt(r[1])+'</span></div>';
-  }).join("") + '<div class="cap" style="margin-top:10px">'+d.curPrep+' ('+d.cur+')</div>';
+  $("flowAxis").innerHTML = '<span style="left:0">0</span><span style="left:50%">'+fmt(scale/2)+'</span><span style="left:100%">'+fmt(scale)+' '+d.cur+'</span>';
+  var late = fm.late.map(function(x){
+    return '<div class="row late"><span class="d"><span>تجاوز موعده</span><span class="num">'+fmt(x.mv.amount)+'</span></span>'+
+      '<small>'+x.mv.label+' · كان موعده '+arDate(x.mv.date)+
+      (x.to ? ' · تأجيله إلى '+arDate(x.to)+' بانتظار اعتمادك' : ' · أُرجع طلب التأجيل إلى المحاسب')+'</small></div>';
+  }).join("");
+  $("dueRows").innerHTML = late + [7,30,60,90].map(function(n, i){
+    return '<div class="row'+(i===0?' hot':'')+'"><span class="d">خلال <span class="num">'+n+'</span> '+(n===7?"أيام":"يومًا")+
+           '<small>حتى '+arDate(new Date(SNAP + n*DAY).toISOString().slice(0,10))+'</small></span>'+
+           '<span class="v num">'+fmt(fm.win[n])+'</span></div>';
+  }).join("") + '<div class="cap" style="margin-top:10px">'+d.curPrep+' ('+d.cur+')'+(late?' · النوافذ لا تشمل المتجاوز لموعده':'')+'</div>';
 }
 
 function openQueue(){
@@ -662,7 +749,7 @@ function renderProjects(){
   $("projList").innerHTML = d.projects.map(function(p){
     var pct = p.funding / p.ceiling * 100;
     return '<div class="proj-row"><div class="proj-top"><span class="name">'+p.name+
-      '<span class="org">'+p.org+'</span></span>'+
+      ' <span class="org">'+p.org+'</span></span>'+
       '<span class="pct num">'+pct.toFixed(1)+'%</span></div>'+
       '<div class="track"><i class="'+(pct>=90?'hot':'')+'" style="width:'+pct+'%"></i></div>'+
       '<div class="proj-meta">'+
@@ -693,17 +780,25 @@ function renderSim(){
   var after = p.funding + amount;
   var headroom = p.ceiling - after;
   var newShare = after ? amount / after * 100 : 0;
-  var bigBefore = p.largest.capital / p.funding * 100;
-  var bigAfter = after ? p.largest.capital / after * 100 : bigBefore;
   function row(k, v){ return '<div class="row"><span>'+k+'</span><span class="v">'+v+'</span></div>'; }
   $("simOut").innerHTML =
     row("تمويل المشروع بعد الإضافة", '<span class="num">'+fmt(after)+'</span> '+d.cur) +
     row("سقف المشروع", '<span class="num">'+fmt(p.ceiling)+'</span> '+d.cur) +
     row(headroom >= 0 ? "المتبقي للسقف بعد الإضافة" : "التجاوز فوق السقف",
         '<span class="num"'+(headroom<0?' style="color:var(--brick)"':'')+'>'+fmt(Math.abs(headroom))+'</span> '+d.cur) +
-    row("نسبة المشارك الجديد من حصة الممولين", '<span class="num">'+newShare.toFixed(2)+'%</span>') +
-    row("أكبر ممول حالي ("+p.largest.name+") — قبل ← بعد",
-        '<span class="num">'+bigBefore.toFixed(2)+'%</span><span class="arrow">←</span><span class="num">'+bigAfter.toFixed(2)+'%</span>');
+    row("نسبة المشارك الجديد من تمويل المشروع", '<span class="num">'+newShare.toFixed(2)+'%</span>');
+  var listed = d.financiers.filter(function(f){ return f.project === p.id; }), sum = 0;
+  function pct(c, base){ return base ? (c/base*100).toFixed(2)+"%" : "—"; }
+  function tr(cls, name, cap, isNew){
+    return '<tr class="'+cls+'"><td>'+name+'</td><td class="r"><span class="num">'+(isNew?"0.00%":pct(cap,p.funding))+'</span></td>'+
+      '<td class="r"><span class="num'+(amount>0&&!isNew?' down':'')+'">'+pct(cap,after)+'</span></td></tr>';
+  }
+  var body = listed.map(function(f){ sum += f.capital; return tr("", f.name, f.capital); }).join("");
+  var restN = p.count - listed.length, restCap = p.funding - sum;
+  if (restN > 0 && restCap > 0) body += tr("rest", "بقية الممولين (" + restN + ")", restCap);
+  body += tr("new", "المشاركة الجديدة", amount, true);
+  $("simTable").innerHTML = '<h4>أثر الإضافة على نسب الممولين</h4>'+
+    '<table aria-label="نسب الممولين قبل الإضافة وبعدها"><thead><tr><th>الممول</th><th class="r">قبل</th><th class="r">بعد</th></tr></thead><tbody>'+body+'</tbody></table>';
   var warn = $("simWarn");
   if (headroom < 0){
     warn.textContent = "تنبيه: المبلغ يتجاوز سقف المشروع بمقدار " + fmt(-headroom) + " " + d.cur +
@@ -746,7 +841,14 @@ $("queueList").addEventListener("click", function(e){
   state.lastAct = act === "approve"
     ? "آخر إجراء: <b>اعتمدتَ</b> «" + item.title + "» — " + fmt(item.amount) + " " + DATA[state.cur].cur + "."
     : "آخر إجراء: <b>أرجعتَ</b> «" + item.title + "» إلى المحاسب للمراجعة.";
-  renderQueue(); renderKPIs();
+  if (act === "approve" && item.join && !item.joined){
+    var jp = projOf(item.join.project);
+    jp.funding += item.amount; jp.count += 1; item.joined = true;
+    DATA[state.cur].financiers.push({name:item.join.name, project:item.join.project, share:null, capital:item.amount, pending:0,
+      status:"بانتظار أول ربع", paid:0, deferred:"لا شيء", carried:"لا شيء",
+      confirm:"لا دفعات بعد — اعتُمدت مشاركتها في يناير 2027", since:"يناير 2027", next:"بعد إغلاق أول ربع تشارك فيه"});
+  }
+  renderQueue(); renderKPIs(); renderFlows(); renderFinanciers(); renderProjects(); renderSim();
 });
 
 /* filters */
@@ -815,7 +917,20 @@ $("simRange").addEventListener("input", function(){
   $("simAmount").value = this.value; renderSim();
 });
 
-renderAll();
+/* rail: highlight the section in view */
+var railLinks = [].slice.call(document.querySelectorAll(".rail nav a"));
+function spy(){
+  var cur = railLinks[0];
+  railLinks.forEach(function(a){
+    var sec = document.querySelector(a.getAttribute("href"));
+    if (sec && sec.getBoundingClientRect().top <= 140) cur = a;
+  });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = railLinks[railLinks.length-1];
+  railLinks.forEach(function(a){ a.classList.toggle("on", a === cur); });
+}
+window.addEventListener("scroll", spy, {passive:true});
+
+renderAll(); spy();
 </script>
 </body>
 </html>
