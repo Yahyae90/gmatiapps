@@ -2,157 +2,294 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة الممول — نموذج</title>
-<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A2A25">
+<title>بوابة الممولين — زين ومتّين</title>
+<link rel="stylesheet" href="fonts/fonts-v2.css">
 <style>
-  :root{--bg:#f2f4f7;--card:#fff;--ink:#18202b;--muted:#667085;--line:#e4e7ec;--accent:#0f5c4c;--accent-soft:#e3f1ed;
-    --ok:#067647;--ok-bg:#dcfae6;--warn:#b54708;--warn-bg:#fef0c7;--info:#175cd3;--info-bg:#d1e9ff;--bad:#b42318;--bad-bg:#fee4e2;--gray-bg:#f2f4f7}
-  *{box-sizing:border-box}
-  body{margin:0;background:#d0d5dd;font-family:"Plex Arabic","DejaVu Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-  .phone{max-width:420px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:84px;overflow:hidden}
-  header{background:var(--accent);color:#fff;padding:18px 18px 56px}
-  header .top{display:flex;justify-content:space-between;align-items:center}
-  header .hello{font-size:13px;opacity:.85}
-  header .name{font-size:19px;font-weight:700}
-  .bell{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;position:relative;border:0;color:#fff;font-size:18px}
-  .bell i{position:absolute;top:7px;left:8px;width:8px;height:8px;border-radius:50%;background:#fdb022}
-  .chips{display:flex;gap:8px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
-  .chip{flex:none;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
-  .chip.on{background:#fff;color:var(--accent);font-weight:700}
-  main{margin-top:-40px;padding:0 14px}
-  .card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.06);margin-bottom:12px}
-  .proj{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-  .proj h2{font-size:16px;margin:0 0 2px}
-  .muted{color:var(--muted);font-size:12.5px}
-  .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
-  .b-ok{background:var(--ok-bg);color:var(--ok)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-info{background:var(--info-bg);color:var(--info)}.b-bad{background:var(--bad-bg);color:var(--bad)}.b-gray{background:var(--gray-bg);color:var(--muted)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:14px}
-  .k .l{font-size:12.5px;color:var(--muted);margin-bottom:2px}
-  .k .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
-  .k .v small{font-size:12px;font-weight:500;color:var(--muted)}
-  .v.green{color:var(--ok)}.v.amber{color:var(--warn)}.v.red{color:var(--bad)}
-  .next{border:1px solid #f7d58a;background:#fffaeb}
-  .next .row{display:flex;justify-content:space-between;align-items:center}
-  .next .amt{font-size:22px;font-weight:700}
-  .next .note{font-size:12.5px;color:#93370d;margin-top:6px;line-height:1.6}
-  .sec-title{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px}
-  .sec-title h3{margin:0;font-size:15px}
-  .q{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;font:inherit;color:inherit;text-align:right}
-  .q:last-child{border-bottom:0}
-  .q .t{font-weight:700;font-size:14px}
-  .q .a{font-weight:700;font-variant-numeric:tabular-nums;font-size:14.5px;margin-bottom:3px}
-  .q .end{text-align:left;display:flex;flex-direction:column;align-items:flex-end}
-  .q .chev{color:#98a2b3;margin-inline-start:6px}
-  .loss-strip{display:flex;gap:8px;align-items:flex-start;background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin-top:12px}
-  nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 12px}
-  nav button{background:none;border:0;font:inherit;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-  nav button .ic{font-size:19px}
-  nav button.on{color:var(--accent);font-weight:700}
-  .view{display:none}.view.on{display:block}
-  .tx{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-  .tx:last-child{border-bottom:0}
-  .tx .a{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
-  .doc{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-  .doc:last-child{border-bottom:0}
-  .link{color:var(--accent);font-weight:700;text-decoration:none;font-size:13px}
-  /* sheet */
-  .scrim{position:fixed;inset:0;background:rgba(16,24,40,.45);display:none;z-index:10}
-  .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:420px;background:#fff;border-radius:20px 20px 0 0;z-index:11;transition:transform .25s ease;max-height:88vh;overflow:auto;padding:10px 18px 22px}
-  .sheet.open{transform:translate(-50%,0)}
-  .grab{width:40px;height:4px;border-radius:2px;background:#d0d5dd;margin:0 auto 12px}
-  .sheet h3{margin:0 0 2px;font-size:17px}
-  .calc{margin:14px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .calc .r{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13.5px;border-bottom:1px solid var(--line)}
-  .calc .r:last-child{border-bottom:0}
-  .calc .r .n{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;text-align:left}
-  .calc .r.sub{color:var(--muted);font-size:12.5px;padding-top:0;margin-top:-6px;border-bottom:1px solid var(--line)}
-  .calc .r.tot{background:var(--accent-soft);font-weight:700}
-  .calc .r.neg .n{color:var(--bad)}
-  .expl{font-size:12.5px;color:var(--muted);line-height:1.7;margin:6px 0 12px}
-  .btns{display:flex;gap:10px;margin-top:10px}
-  .btn{flex:1;border-radius:12px;padding:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .confirmed{display:flex;gap:8px;align-items:center;background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:12px;font-weight:700;font-size:13.5px;margin-top:10px}
-  .proof{display:flex;justify-content:space-between;align-items:center;background:var(--gray-bg);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:6px}
-  .toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-120%);background:#101828;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:20;transition:transform .25s}
-  .toast.show{transform:translate(-50%,0)}
-  .demo{font-size:11px;text-align:center;color:var(--muted);margin:6px 0 10px}
+:root{
+  --paper:#F4F1EA; --card:#FFFFFF; --ink:#101B1E; --ink-2:#4A5A5E; --ink-3:#8A979A; --hair:#E7E2D7;
+  --deep:#0A2A25; --deep-2:#0F3B34; --emerald:#127A64; --emerald-2:#1FA383; --mint:#E2F3EC;
+  --brass:#C9A24D; --brass-2:#E6C982; --brass-soft:#F7EED9;
+  --loss:#C2410C; --loss-soft:#FDEBDD; --info:#2563A8; --info-soft:#E3EEFA;
+  --r-xl:26px; --r-lg:20px; --r-md:14px;
+  --sh:0 1px 0 rgba(16,27,30,.04), 0 10px 30px -18px rgba(16,27,30,.35);
+  --num:"Alexandria","Readex",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#CFC9BC;font-family:"Readex","DejaVu Sans",sans-serif;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.app{max-width:430px;min-height:100vh;margin:0 auto;background:var(--paper);position:relative;padding-bottom:110px;overflow:hidden}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.cur{font-family:"Readex";font-weight:500;font-size:.5em;opacity:.7;margin-inline-start:4px}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- top ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px}
+.who{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--deep-2),var(--deep));color:var(--brass-2);display:grid;place-items:center;font-family:"Alexandria";font-weight:700;font-size:16px;box-shadow:inset 0 0 0 1px rgba(230,201,130,.25)}
+.hi{font-size:12px;color:var(--ink-3)}
+.nm{font-family:"Alexandria";font-weight:700;font-size:17px;margin-top:1px}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--hair);background:var(--card);display:grid;place-items:center;position:relative;cursor:pointer;color:var(--ink)}
+.iconbtn .dot{position:absolute;top:10px;left:11px;width:8px;height:8px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 2px var(--card)}
+
+/* ---------- hero ---------- */
+.hero{margin:0 16px;border-radius:var(--r-xl);background:radial-gradient(120% 90% at 0% 0%, #1B5A4F 0%, var(--deep-2) 38%, var(--deep) 100%);color:#fff;padding:20px 20px 18px;position:relative;overflow:hidden;box-shadow:0 24px 40px -24px rgba(10,42,37,.7)}
+.hero .waves{position:absolute;left:-70px;top:-70px;width:280px;height:280px;opacity:.55;pointer-events:none}
+.hero .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:3px 3px;mix-blend-mode:overlay;pointer-events:none}
+.switch{position:relative;display:flex;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);padding:4px;border-radius:14px}
+.switch button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.7);padding:8px 6px;border-radius:10px;cursor:pointer;font-size:12.5px;line-height:1.35;transition:.25s}
+.switch button b{display:block;font-family:"Alexandria";font-weight:700;font-size:13px;color:inherit}
+.switch button.on{background:#fff;color:var(--deep)}
+.hero .lbl{position:relative;margin-top:20px;font-size:12.5px;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:8px}
+.pill{font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(31,163,131,.22);color:#8FE3C8;border:1px solid rgba(143,227,200,.25)}
+.hero .big{position:relative;font-size:40px;font-weight:800;letter-spacing:-.5px;margin-top:4px;line-height:1.1}
+.hero .big .cur{color:var(--brass-2);opacity:1;font-size:15px}
+.hero .meta{position:relative;font-size:12px;color:rgba(255,255,255,.55);margin-top:4px}
+.ratios{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.ratio{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px 12px}
+.ring{width:42px;height:42px;flex:none}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:rgba(255,255,255,.12)}
+.ring .fg{stroke:var(--brass-2);stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.ratio .v{font-family:var(--num);font-weight:700;font-size:17px}
+.ratio .t{font-size:11px;color:rgba(255,255,255,.6);line-height:1.4}
+
+/* ---------- sections ---------- */
+section.v{display:none}section.v.on{display:block}
+.sec{margin:22px 20px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.sec h3{margin:0;font-family:"Alexandria";font-weight:700;font-size:15.5px}
+.sec .aux{font-size:12px;color:var(--ink-3)}
+.card{background:var(--card);border-radius:var(--r-lg);margin:0 16px 12px;padding:16px;box-shadow:var(--sh);border:1px solid rgba(231,226,215,.7)}
+
+/* profit split */
+.split .row{display:flex;justify-content:space-between;align-items:flex-end}
+.split .tot .l{font-size:12px;color:var(--ink-3)}
+.split .tot .v{font-size:26px;font-weight:700;margin-top:2px}
+.bar{display:flex;gap:2px;height:12px;margin:14px 0 12px;border-radius:6px;overflow:hidden;background:#F1EDE4}
+.bar span{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar .paid{background:var(--emerald)}
+.bar .wait{background:repeating-linear-gradient(135deg,var(--brass) 0 5px,#D9B866 5px 9px)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg{display:flex;gap:8px;align-items:flex-start}
+.sw{width:10px;height:10px;border-radius:3px;margin-top:5px;flex:none}
+.lg .l{font-size:12px;color:var(--ink-2)}
+.lg .v{font-size:15px;font-weight:700}
+
+/* next payment ticket */
+.ticket{display:flex;margin:0 16px 12px;border-radius:var(--r-lg);box-shadow:var(--sh);overflow:hidden;background:var(--card);border:1px solid rgba(231,226,215,.7);position:relative}
+.ticket .date{width:96px;flex:none;background:var(--brass-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;position:relative;border-inline-start:2px dashed #E4D3A6}
+.ticket .date::before,.ticket .date::after{content:"";position:absolute;inset-inline-start:-9px;width:16px;height:16px;border-radius:50%;background:var(--paper)}
+.ticket .date::before{top:-9px}.ticket .date::after{bottom:-9px}
+.ticket .d{font-family:var(--num);font-weight:800;font-size:34px;color:#7A5A12;line-height:1}
+.ticket .m{font-size:12px;color:#7A5A12;margin-top:4px;font-weight:600}
+.ticket .body{flex:1;padding:14px 16px;min-width:0}
+.ticket .k{flex-wrap:wrap;font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ticket .amt{font-size:24px;font-weight:700;margin:4px 0 6px}
+.move{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2)}
+.move s{color:var(--ink-3)}
+.note{font-size:11.5px;color:var(--ink-3);margin-top:6px;line-height:1.6}
+
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-paid{background:var(--mint);color:var(--emerald)}
+.c-wait{background:var(--info-soft);color:var(--info)}
+.c-def{background:var(--brass-soft);color:#8A6412}
+.c-loss{background:var(--loss-soft);color:var(--loss)}
+.c-calc{background:#EFECE5;color:var(--ink-2)}
+
+/* chart */
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .bar-r{transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-box:fill-box}
+.chart .lab{font-family:var(--num);font-size:11px;font-weight:700;fill:var(--ink)}
+.chart .ax{font-family:"Readex";font-size:11px;fill:var(--ink-3)}
+.chart .hit{fill:transparent;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--deep);color:#fff;border-radius:12px;padding:8px 11px;font-size:12px;line-height:1.5;transform:translate(-50%,-100%);opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(10,42,37,.6)}
+.tip b{font-family:var(--num);font-size:14px}
+.tip.show{opacity:1}
+
+/* quarters */
+.qlist{margin:0 16px 12px;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh);border:1px solid rgba(231,226,215,.7);overflow:hidden}
+.q{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;border-bottom:1px solid var(--hair);cursor:pointer;text-align:right}
+.q:last-child{border-bottom:0}
+.q:active{background:#FAF8F3}
+.qn{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;font-family:"Alexandria";font-weight:700;font-size:13px}
+.qn.paid{background:var(--mint);color:var(--emerald)}.qn.def{background:var(--brass-soft);color:#8A6412}.qn.loss{background:var(--loss-soft);color:var(--loss)}.qn.calc{background:#EFECE5;color:var(--ink-3)}
+.q .mid{flex:1;min-width:0}
+.q .t{font-weight:600;font-size:14px}
+.q .s{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.q .end{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.q .a{font-weight:700;font-size:15px}
+.q .chev{color:#B9B3A6}
+
+/* ledger / docs */
+.tx{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.tx:last-child{border-bottom:0}
+.txi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.tx .mid{flex:1;min-width:0}.tx .t{font-weight:600;font-size:13.5px}.tx .s{font-size:11.5px;color:var(--ink-3)}
+.tx .a{font-weight:700;font-size:14px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--deep);color:#fff}
+.btn.sec{background:#fff;border:1px solid var(--hair);color:var(--ink)}
+.btn.gold{background:var(--brass);color:#2B1F05}
+.link{color:var(--emerald);font-weight:600;font-size:12.5px;background:none;border:0;cursor:pointer;padding:0}
+
+/* nav */
+nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:398px;background:rgba(10,42,37,.96);backdrop-filter:blur(10px);border-radius:22px;display:flex;justify-content:space-around;padding:8px;box-shadow:0 18px 40px -18px rgba(10,42,37,.8);z-index:5}
+nav button{flex:1;border:0;background:none;color:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:7px 0;border-radius:15px;cursor:pointer;transition:.2s}
+nav button.on{background:rgba(255,255,255,.1);color:var(--brass-2)}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(10,20,20,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.25s;z-index:10}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:430px;background:var(--paper);border-radius:28px 28px 0 0;z-index:11;transition:transform .35s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow:auto;padding:10px 18px 26px}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:44px;height:5px;border-radius:3px;background:#D4CDBF;margin:0 auto 14px}
+.sh-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sh-h h4{margin:0;font-family:"Alexandria";font-weight:700;font-size:19px}
+.sh-h .s{font-size:12px;color:var(--ink-3);margin-top:3px}
+.wf{background:var(--card);border-radius:var(--r-lg);padding:6px 16px;margin-top:14px;border:1px solid rgba(231,226,215,.7)}
+.wf .st{padding:12px 0;border-bottom:1px dashed var(--hair)}
+.wf .st:last-child{border-bottom:0}
+.wf .top2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.wf .k{font-size:13px;color:var(--ink-2)}
+.wf .k small{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+.wf .v{font-weight:700;font-size:15px;white-space:nowrap}
+.wf .track{height:8px;border-radius:4px;background:#F1EDE4;margin-top:8px;overflow:hidden;display:flex}
+.wf .fill{height:100%;border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.wf .st.final{margin:4px -16px -6px;padding:14px 16px;background:var(--deep);color:#fff;border-radius:0 0 var(--r-lg) var(--r-lg);border:0}
+.wf .st.final .k{color:rgba(255,255,255,.75)}
+.wf .st.final .v{font-size:22px;color:var(--brass-2)}
+.explain{display:flex;gap:10px;background:var(--card);border:1px solid rgba(231,226,215,.7);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.explain svg{color:var(--brass);margin-top:2px}
+.proof{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid rgba(231,226,215,.7);border-radius:16px;padding:12px 14px;margin-top:12px}
+.acts{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:14px}
+.ok{display:flex;align-items:center;gap:10px;background:var(--mint);color:var(--emerald);border-radius:16px;padding:14px;font-weight:600;margin-top:14px}
+
+.toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-160%);visibility:hidden;background:var(--deep);color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;z-index:30;transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;gap:8px;align-items:center;max-width:90%}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.foot{text-align:center;font-size:11px;color:var(--ink-3);margin:18px 0 0}
+
+/* entrance */
+.rise{opacity:0;transform:translateY(10px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="phone">
-  <header>
-    <div class="top">
-      <div><div class="hello">مرحبًا،</div><div class="name">أحمد سالم</div></div>
-      <button class="bell" aria-label="الإشعارات">🔔<i></i></button>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3v18l2.5-1.5L10 21l2-1.5 2 1.5 2.5-1.5L19 21V3l-2.5 1.5L14 3l-2 1.5L10 3 7.5 4.5z"/><path d="M9 9h6M9 13h6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+
+<div class="app">
+  <div class="top rise">
+    <div class="who">
+      <div class="avatar">أس</div>
+      <div><div class="hi">مساء الخير</div><div class="nm">أحمد سالم</div></div>
     </div>
-    <div class="chips" id="chips"></div>
-  </header>
+    <button class="iconbtn" aria-label="الإشعارات" onclick="toast('لديك إشعار جديد: تحديث موعد صرف الربع الثالث 2026')"><svg class="i"><use href="#i-bell"/></svg><span class="dot"></span></button>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero rise" style="animation-delay:.05s">
+    <svg class="waves" viewBox="0 0 280 280" aria-hidden="true">
+      <g fill="none" stroke="#E6C982" stroke-width="1">
+        <circle cx="70" cy="70" r="40" opacity=".55"/><circle cx="70" cy="70" r="72" opacity=".4"/>
+        <circle cx="70" cy="70" r="106" opacity=".28"/><circle cx="70" cy="70" r="142" opacity=".18"/><circle cx="70" cy="70" r="180" opacity=".1"/>
+      </g>
+    </svg>
+    <div class="grain"></div>
+    <div class="switch" id="switch"></div>
+    <div class="lbl">رأس المال القائم <span class="pill" id="h-status">نشطة</span></div>
+    <div class="big"><span class="num" id="h-cap">0</span><span class="cur" id="h-cur"></span></div>
+    <div class="meta" id="h-meta"></div>
+    <div class="ratios">
+      <div class="ratio">
+        <svg class="ring" viewBox="0 0 42 42"><circle class="bg" cx="21" cy="21" r="17"/><circle class="fg" id="r1" cx="21" cy="21" r="17" transform="rotate(-90 21 21)"/></svg>
+        <div><div class="v" id="h-pool"></div><div class="t">حصة الممولين<br>من ربح المشروع</div></div>
+      </div>
+      <div class="ratio">
+        <svg class="ring" viewBox="0 0 42 42"><circle class="bg" cx="21" cy="21" r="17"/><circle class="fg" id="r2" cx="21" cy="21" r="17" transform="rotate(-90 21 21)"/></svg>
+        <div><div class="v" id="h-share"></div><div class="t">نسبتك من حصة<br>الممولين <span id="h-shq" style="opacity:.8"></span></div></div>
+      </div>
+    </div>
+  </div>
 
   <main>
-    <!-- HOME -->
-    <section class="view on" id="v-home">
-      <div class="card">
-        <div class="proj">
-          <div><h2 id="p-name"></h2><div class="muted" id="p-meta"></div></div>
-          <span class="badge b-ok">نشطة</span>
-        </div>
-        <div class="grid">
-          <div class="k"><div class="l">رأس المال القائم</div><div class="v" id="k-cap"></div></div>
-          <div class="k"><div class="l">نسبة الممولين من ربح المشروع</div><div class="v" id="k-pool"></div></div>
-          <div class="k"><div class="l">نسبتك من حصة الممولين <span id="k-share-q"></span></div><div class="v" id="k-share"></div></div>
-          <div class="k"><div class="l">الأرباح المعتمدة</div><div class="v green" id="k-appr"></div></div>
-          <div class="k"><div class="l">الأرباح المدفوعة</div><div class="v" id="k-paid"></div></div>
-          <div class="k"><div class="l">معتمدة وغير مدفوعة</div><div class="v amber" id="k-unpaid"></div></div>
-        </div>
-        <div id="k-loss"></div>
+  <!-- HOME -->
+  <section class="v on" id="v-home">
+    <div class="sec rise" style="animation-delay:.1s"><h3>أرباحك المعتمدة</h3><span class="aux">منذ بداية المشاركة</span></div>
+    <div class="card split rise" style="animation-delay:.12s">
+      <div class="row">
+        <div class="tot"><div class="l">الإجمالي</div><div class="v"><span class="num" id="s-appr">0</span><span class="cur" id="s-cur"></span></div></div>
+        <span class="chip c-paid" id="s-pct"></span>
       </div>
-
-      <div class="card next" id="next"></div>
-
-      <div class="card">
-        <div class="sec-title"><h3>سجل الأرباح</h3><span class="muted">اضغط على الربع لتفاصيل الحساب</span></div>
-        <div id="quarters"></div>
+      <div class="bar" role="img" id="s-bar"><span class="paid" id="b-paid"></span><span class="wait" id="b-wait"></span></div>
+      <div class="legend">
+        <div class="lg"><span class="sw" style="background:var(--emerald)"></span><div><div class="l">مدفوعة</div><div class="v num" id="s-paid"></div></div></div>
+        <div class="lg"><span class="sw" style="background:repeating-linear-gradient(135deg,var(--brass) 0 3px,#D9B866 3px 5px)"></span><div><div class="l">معتمدة بانتظار الصرف</div><div class="v num" id="s-wait"></div></div></div>
       </div>
-      <div class="demo">نموذج توضيحي ببيانات افتراضية</div>
-    </section>
+    </div>
 
-    <!-- LEDGER -->
-    <section class="view" id="v-ledger">
-      <div class="card" style="margin-top:0">
-        <div class="sec-title"><h3>السجل المالي</h3><a class="link" href="#" onclick="toast('سيتم تنزيل كشف الحساب PDF');return false">تنزيل كشف حساب</a></div>
-        <div id="ledger"></div>
-      </div>
-    </section>
+    <div class="sec rise" style="animation-delay:.16s"><h3>الدفعة القادمة</h3></div>
+    <div class="rise" style="animation-delay:.18s" id="next"></div>
 
-    <!-- DOCS -->
-    <section class="view" id="v-docs">
-      <div class="card" style="margin-top:0">
-        <div class="sec-title"><h3>المستندات</h3></div>
-        <div id="docs"></div>
-      </div>
-    </section>
+    <div class="sec rise" style="animation-delay:.22s"><h3>نصيبك في كل ربع</h3><span class="aux">اضغط على العمود</span></div>
+    <div class="card chart rise" style="animation-delay:.24s" id="chart"><svg id="chart-svg" viewBox="0 0 340 200" role="img" aria-label="نصيبك من الربح في كل ربع"></svg><div class="tip" id="tip"></div></div>
 
-    <!-- REQUESTS -->
-    <section class="view" id="v-req">
-      <div class="card" style="margin-top:0">
-        <div class="sec-title"><h3>الطلبات</h3></div>
-        <div class="btns" style="margin-top:0">
-          <button class="btn primary" onclick="toast('نموذج طلب استرداد رأس مال')">طلب استرداد</button>
-          <button class="btn" onclick="toast('نموذج استفسار عن عملية')">استفسار</button>
-        </div>
-        <p class="expl" style="margin-top:14px">يُنفّذ الاسترداد في نهاية الربع بعد اعتماد نتيجته. يمكنك متابعة حالة كل طلب والرد عليه من هنا بدل الاتصال.</p>
-        <div class="tx"><span>استفسار عن موعد صرف الربع الثالث 2026<br><span class="muted">20 نوفمبر 2026</span></span><span class="badge b-ok" style="align-self:center">تم الرد</span></div>
+    <div class="sec rise" style="animation-delay:.28s"><h3>سجل الأرباع</h3><span class="aux">تفاصيل الحساب لكل ربع</span></div>
+    <div class="qlist rise" style="animation-delay:.3s" id="quarters"></div>
+    <p class="foot">نموذج توضيحي ببيانات افتراضية</p>
+  </section>
+
+  <!-- LEDGER -->
+  <section class="v" id="v-ledger">
+    <div class="sec"><h3>السجل المالي</h3><button class="link" onclick="toast('جارٍ تجهيز كشف الحساب PDF')">تنزيل كشف حساب</button></div>
+    <div class="card" id="ledger"></div>
+  </section>
+
+  <!-- DOCS -->
+  <section class="v" id="v-docs">
+    <div class="sec"><h3>المستندات</h3><span class="aux">العقود والكشوف المنشورة لك</span></div>
+    <div class="card" id="docs"></div>
+  </section>
+
+  <!-- REQUESTS -->
+  <section class="v" id="v-req">
+    <div class="sec"><h3>الطلبات</h3></div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button class="btn pri" onclick="toast('نموذج طلب استرداد رأس المال')"><svg class="i"><use href="#i-arrow"/></svg>طلب استرداد</button>
+        <button class="btn sec" onclick="toast('نموذج استفسار عن عملية')"><svg class="i"><use href="#i-chat"/></svg>استفسار</button>
       </div>
-    </section>
+      <div class="explain" style="margin-top:12px;border:0;background:#FAF8F3"><svg class="i"><use href="#i-info"/></svg><span>يُنفَّذ الاسترداد في نهاية الربع بعد اعتماد نتيجته. تابع حالة طلباتك وردود فريق المالية من هنا بدل الاتصال.</span></div>
+    </div>
+    <div class="card">
+      <div class="tx"><div class="txi" style="background:var(--mint);color:var(--emerald)"><svg class="i"><use href="#i-chat"/></svg></div><div class="mid"><div class="t">موعد صرف الربع الثالث 2026</div><div class="s">20 نوفمبر 2026 · رد فريق المالية</div></div><span class="chip c-paid"><i></i>تم الرد</span></div>
+    </div>
+  </section>
   </main>
 
   <nav>
-    <button class="on" data-v="home"><span class="ic">⌂</span>الرئيسية</button>
-    <button data-v="ledger"><span class="ic">☰</span>السجل</button>
-    <button data-v="docs"><span class="ic">▤</span>المستندات</button>
-    <button data-v="req"><span class="ic">✉</span>الطلبات</button>
+    <button class="on" data-v="home"><svg class="i"><use href="#i-home"/></svg>الرئيسية</button>
+    <button data-v="ledger"><svg class="i"><use href="#i-list"/></svg>السجل</button>
+    <button data-v="docs"><svg class="i"><use href="#i-doc"/></svg>المستندات</button>
+    <button data-v="req"><svg class="i"><use href="#i-chat"/></svg>الطلبات</button>
   </nav>
 </div>
 
@@ -162,137 +299,189 @@
 
 <script>
 const projects = [
-  { id:"z1", chip:"صيانة مواقع الغرب · د.ل", name:"صيانة مواقع الغرب", company:"زين", cur:"د.ل", dec:3,
-    capital:300000, pool:60, lastShareQ:"الربع الثالث 2026", lastShare:38.50, carried:0,
-    next:{ amount:22650, quarter:"الربع الثالث 2026", status:"deferred", date:"15 يناير 2027", old:"31 أكتوبر 2026",
-      note:"تم تأجيل الصرف حسب السيولة. الربح معتمد ومحفوظ لك بالكامل، وسيُرسل لك إشعار عند الصرف." },
+  { id:"z1", short:"صيانة مواقع الغرب", co:"زين", cur:"د.ل", dec:3, capital:300000, pool:60, since:"منذ 3 يناير 2026",
+    lastShareQ:"الربع الثالث 2026", lastShare:38.50,
+    next:{ amount:22650, q:"الربع الثالث 2026", day:"15", month:"يناير 2027", old:"31 أكتوبر 2026", status:"def" },
     quarters:[
-      { q:"الربع الرابع 2026", status:"calc" },
-      { q:"الربع الثالث 2026", status:"deferred", net:150000, pool:90000, share:38.50, mine:34650, carriedIn:-12000, dist:22650, carriedOut:0, approved:"20 أكتوبر 2026" },
-      { q:"الربع الثاني 2026", status:"loss", net:-30000, share:40.00, mine:-12000, carriedIn:0, dist:0, carriedOut:-12000, approved:"18 يوليو 2026" },
-      { q:"الربع الأول 2026", status:"paid", net:200000, pool:120000, share:39.13, mine:46956.522, carriedIn:0, dist:46956.522, carriedOut:0, approved:"16 أبريل 2026", paidOn:"30 أبريل 2026", ref:"TRF-2026-0417", confirmed:false }
+      { k:"Q4", q:"الربع الرابع 2026", st:"calc" },
+      { k:"Q3", q:"الربع الثالث 2026", st:"def", net:150000, poolAmt:90000, share:38.50, mine:34650, carriedIn:-12000, dist:22650, approved:"20 أكتوبر 2026" },
+      { k:"Q2", q:"الربع الثاني 2026", st:"loss", net:-30000, share:40.00, mine:-12000, dist:0, carriedOut:-12000, approved:"18 يوليو 2026" },
+      { k:"Q1", q:"الربع الأول 2026", st:"paid", net:200000, poolAmt:120000, share:39.13, mine:46956.522, carriedIn:0, dist:46956.522, approved:"16 أبريل 2026", paidOn:"30 أبريل 2026", ref:"TRF-2026-0417", confirmed:false }
     ]},
-  { id:"m1", chip:"مواقع وهران · د.ج", name:"مواقع وهران", company:"متّين", cur:"د.ج", dec:2,
-    capital:2000000, pool:55, lastShareQ:"الربع الثالث 2026", lastShare:12.40, carried:0,
-    next:null,
+  { id:"m1", short:"مواقع وهران", co:"متّين", cur:"د.ج", dec:2, capital:2000000, pool:55, since:"منذ 1 يوليو 2026",
+    lastShareQ:"الربع الثالث 2026", lastShare:12.40, next:null,
     quarters:[
-      { q:"الربع الرابع 2026", status:"calc" },
-      { q:"الربع الثالث 2026", status:"paid", net:1800000, pool:990000, share:12.40, mine:122760, carriedIn:0, dist:122760, carriedOut:0, approved:"22 أكتوبر 2026", paidOn:"5 نوفمبر 2026", ref:"DZ-2026-1105", confirmed:true }
+      { k:"Q4", q:"الربع الرابع 2026", st:"calc" },
+      { k:"Q3", q:"الربع الثالث 2026", st:"paid", net:1800000, poolAmt:990000, share:12.40, mine:122760, carriedIn:0, dist:122760, approved:"22 أكتوبر 2026", paidOn:"5 نوفمبر 2026", ref:"DZ-2026-1105", confirmed:true }
     ]}
 ];
-const STATUS = {
-  calc:{t:"قيد الاحتساب",c:"b-gray"}, paid:{t:"مدفوع",c:"b-ok"}, approved:{t:"معتمد بانتظار الصرف",c:"b-info"},
-  deferred:{t:"معتمد · مؤجل الصرف",c:"b-warn"}, loss:{t:"خسارة مرحّلة",c:"b-bad"}, partial:{t:"مدفوع جزئيًا",c:"b-info"}
+const ST = {
+  calc:{t:"قيد الاحتساب",c:"c-calc"}, paid:{t:"مدفوع",c:"c-paid"}, wait:{t:"معتمد بانتظار الصرف",c:"c-wait"},
+  def:{t:"مؤجل الصرف",c:"c-def"}, loss:{t:"خسارة مرحّلة",c:"c-loss"}
 };
-let cur = projects[0];
-const fmt = (n,p=cur) => { const s = Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:Number.isInteger(n)?0:p.dec,maximumFractionDigits:p.dec}); return (n<0?"−":"")+s; };
-const money = (n,p=cur) => `${fmt(n,p)} <small>${p.cur}</small>`;
+let P = projects[0];
 const $ = id => document.getElementById(id);
-
-function totals(p){
-  let appr=0, paid=0;
-  p.quarters.forEach(q=>{ if(q.dist){ appr+=q.dist; if(q.status==="paid") paid+=q.dist; }});
-  return {appr, paid, unpaid:appr-paid};
+const fmt = (n,p=P) => (n<0?"−":"") + Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:Number.isInteger(n)?0:p.dec,maximumFractionDigits:p.dec});
+const M = (n,p=P) => `<span class="num">${fmt(n,p)}</span><span class="cur">${p.cur}</span>`;
+const ease = t => 1-Math.pow(1-t,3);
+function countUp(el, to, p=P, ms=900){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){ el.textContent = fmt(to,p); return; }
+  const t0 = performance.now();
+  (function f(t){ const k=Math.min(1,(t-t0)/ms); el.textContent = fmt(k<1?Math.round(to*ease(k)):to,p); if(k<1) requestAnimationFrame(f); })(t0);
 }
+function ring(id, pct){ const c=$(id), L=2*Math.PI*17; c.style.strokeDasharray=L; c.style.strokeDashoffset=L; requestAnimationFrame(()=>requestAnimationFrame(()=>c.style.strokeDashoffset = L*(1-pct/100))); }
 
 function render(){
-  $("chips").innerHTML = projects.map(p=>`<button class="chip ${p===cur?"on":""}" data-id="${p.id}">${p.chip}</button>`).join("");
-  $("p-name").textContent = "مشروع " + cur.name;
-  $("p-meta").textContent = `شركة ${cur.company} · العملة ${cur.cur}`;
-  const t = totals(cur);
-  $("k-cap").innerHTML = money(cur.capital);
-  $("k-pool").innerHTML = cur.pool + "%";
-  $("k-share").innerHTML = cur.lastShare.toFixed(2) + "%";
-  $("k-share-q").textContent = "(" + cur.lastShareQ + ")";
-  $("k-appr").innerHTML = money(t.appr);
-  $("k-paid").innerHTML = money(t.paid);
-  $("k-unpaid").innerHTML = money(t.unpaid);
-  $("k-loss").innerHTML = cur.carried < 0
-    ? `<div class="loss-strip">⚠ <span>خسارة مرحّلة ${money(cur.carried)} تُجبر من أرباح الأرباع القادمة قبل أي توزيع.</span></div>` : "";
+  $("switch").innerHTML = projects.map(p=>`<button class="${p===P?"on":""}" data-id="${p.id}"><b>${p.short}</b>${p.co} · ${p.cur}</button>`).join("");
+  countUp($("h-cap"), P.capital);
+  $("h-cur").textContent = P.cur;
+  $("h-meta").textContent = `مشروع ${P.short} · شركة ${P.co} · ${P.since}`;
+  $("h-pool").textContent = P.pool + "%";
+  $("h-share").textContent = P.lastShare.toFixed(2) + "%";
+  $("h-shq").textContent = "· " + P.quarters.find(q=>q.st!=="calc").k;
+  ring("r1", P.pool); ring("r2", P.lastShare);
 
-  if(cur.next){
-    const s = STATUS[cur.next.status];
-    $("next").style.display="";
-    $("next").innerHTML = `<div class="row"><span class="muted">الدفعة القادمة · ${cur.next.quarter}</span><span class="badge ${s.c}">${s.t}</span></div>
-      <div class="row" style="margin-top:6px"><span class="amt">${money(cur.next.amount)}</span><span style="font-weight:700">${cur.next.date}</span></div>
-      <div class="note">${cur.next.note}<br><span class="muted">الموعد السابق: ${cur.next.old}</span></div>`;
+  let appr=0, paid=0; P.quarters.forEach(q=>{ if(q.dist){ appr+=q.dist; if(q.st==="paid") paid+=q.dist; }});
+  const wait = +(appr-paid).toFixed(P.dec);
+  countUp($("s-appr"), appr); $("s-cur").textContent = P.cur;
+  $("s-paid").innerHTML = M(paid); $("s-wait").innerHTML = M(wait);
+  const pp = appr ? Math.round(paid/appr*100) : 0;
+  $("s-pct").innerHTML = `<i></i>صُرف ${pp}%`;
+  $("s-bar").setAttribute("aria-label", `مدفوعة ${fmt(paid)}، بانتظار الصرف ${fmt(wait)}`);
+  $("b-paid").style.width = "0"; $("b-wait").style.width = "0";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ $("b-paid").style.width = pp+"%"; $("b-wait").style.width = (100-pp)+"%"; $("b-wait").style.display = wait>0?"":"none"; }));
+
+  // next payment
+  if(P.next){
+    const n=P.next;
+    $("next").innerHTML = `<div class="ticket"><div class="body">
+        <div class="k"><span>${n.q}</span><span class="chip ${ST[n.status].c}"><i></i>${ST[n.status].t}</span></div>
+        <div class="amt">${M(n.amount)}</div>
+        <div class="move"><s>${n.old}</s><svg class="i" style="width:14px;height:14px"><use href="#i-arrow"/></svg><b>${n.day} ${n.month}</b></div>
+        <div class="note">أُجّل الصرف حسب السيولة. الربح معتمد ومحفوظ لك بالكامل، وسيصلك إشعار عند الصرف.</div>
+      </div><div class="date"><div class="d">${n.day}</div><div class="m">${n.month}</div></div></div>`;
   } else {
-    $("next").style.display="";
-    $("next").innerHTML = `<div class="row"><span class="muted">الدفعة القادمة</span><span class="badge b-gray">لا توجد</span></div>
-      <div class="note" style="color:var(--muted)">كل الأرباح المعتمدة مدفوعة. نتيجة الربع الرابع 2026 تُعتمد بعد المراجعة المالية في نهاية الربع.</div>`;
+    $("next").innerHTML = `<div class="card" style="display:flex;gap:12px;align-items:center"><div class="txi" style="background:var(--mint);color:var(--emerald)"><svg class="i"><use href="#i-check"/></svg></div><div><div style="font-weight:600">لا توجد مبالغ بانتظار الصرف</div><div class="note" style="margin:2px 0 0">نتيجة الربع الرابع 2026 تُعتمد بعد المراجعة المالية في نهاية الربع.</div></div></div>`;
   }
 
-  $("quarters").innerHTML = cur.quarters.map((q,i)=>{
-    const s = STATUS[q.status];
-    let a = q.status==="calc" ? `<span class="muted">يُعتمد بعد نهاية الربع</span>`
-          : q.status==="loss" ? `<span class="a" style="color:var(--bad)">لا توزيع</span>`
-          : `<span class="a">${money(q.dist)}</span>`;
-    return `<button class="q" data-i="${i}"><span class="t">${q.q}</span><span style="display:flex;align-items:center"><span class="end">${a}<span class="badge ${s.c}">${s.t}</span></span>${q.status!=="calc"?'<span class="chev">‹</span>':""}</span></button>`;
+  drawChart();
+
+  $("quarters").innerHTML = P.quarters.map((q,i)=>{
+    const s=ST[q.st];
+    const a = q.st==="calc" ? `<span class="s">يُعتمد بعد نهاية الربع</span>`
+            : q.st==="loss" ? `<span class="a" style="color:var(--loss)">لا توزيع</span>`
+            : `<span class="a">${M(q.dist)}</span>`;
+    const sub = q.st==="calc" ? "الاحتساب جارٍ" : `اعتُمد ${q.approved}`;
+    return `<button class="q" data-i="${i}"><span class="qn ${q.st}">${q.k}</span><span class="mid"><div class="t">${q.q}</div><div class="s">${sub}</div></span><span class="end">${a}<span class="chip ${s.c}"><i></i>${s.t}</span></span>${q.st!=="calc"?'<svg class="i chev"><use href="#i-chev"/></svg>':""}</button>`;
   }).join("");
 
   // ledger
-  const rows = [];
-  cur.quarters.forEach(q=>{
-    if(q.status==="paid") rows.push([`صرف ربح ${q.q}`, q.paidOn, q.dist]);
-    if(q.dist) rows.push([`اعتماد ربح ${q.q}`, q.approved, q.dist]);
-    if(q.status==="loss") rows.push([`اعتماد نتيجة ${q.q} — خسارة مرحّلة`, q.approved, q.mine]);
+  const L=[];
+  P.quarters.forEach(q=>{
+    if(q.st==="paid") L.push({t:`صرف ربح ${q.q}`, s:`${q.paidOn} · ${q.ref}`, a:q.dist, ic:"i-receipt", bg:"var(--mint)", fg:"var(--emerald)"});
+    if(q.dist) L.push({t:`اعتماد ربح ${q.q}`, s:q.approved, a:q.dist, ic:"i-plus", bg:"var(--info-soft)", fg:"var(--info)"});
+    if(q.st==="loss") L.push({t:`خسارة مرحّلة ${q.q}`, s:q.approved, a:q.mine, ic:"i-minus", bg:"var(--loss-soft)", fg:"var(--loss)"});
   });
-  rows.push([`رصيد افتتاحي معتمد — رأس المال`, "31 ديسمبر 2025", cur.capital]);
-  $("ledger").innerHTML = rows.map(r=>`<div class="tx"><span>${r[0]}<br><span class="muted">${r[1]}</span></span><span class="a" style="${r[2]<0?'color:var(--bad)':''}">${fmt(r[2])} ${cur.cur}</span></div>`).join("");
+  L.push({t:"رصيد افتتاحي معتمد — رأس المال", s:"مؤكَّد منك · 31 ديسمبر 2025", a:P.capital, ic:"i-lock", bg:"var(--brass-soft)", fg:"#8A6412"});
+  $("ledger").innerHTML = L.map(r=>`<div class="tx"><div class="txi" style="background:${r.bg};color:${r.fg}"><svg class="i"><use href="#${r.ic}"/></svg></div><div class="mid"><div class="t">${r.t}</div><div class="s">${r.s}</div></div><span class="a" style="${r.a<0?'color:var(--loss)':''}">${M(r.a)}</span></div>`).join("");
 
   $("docs").innerHTML = [
-    ["عقد مضاربة في مشروع " + cur.name, "موقّع"],
-    ["كشف الربع الثالث 2026", "PDF"],
-    ["كشف الرصيد الافتتاحي", "مؤكَّد منك"]
-  ].map(d=>`<div class="doc"><span>${d[0]}<br><span class="muted">${d[1]}</span></span><a class="link" href="#" onclick="toast('فتح المستند');return false">عرض</a></div>`).join("");
+    ["عقد مضاربة في مشروع "+P.short, "موقّع · PDF"], ["كشف الربع الثالث 2026", "صدر 20 أكتوبر 2026 · PDF"], ["كشف الرصيد الافتتاحي", "مؤكَّد منك · PDF"]
+  ].map(d=>`<div class="tx"><div class="txi" style="background:#F1EDE4;color:var(--ink-2)"><svg class="i"><use href="#i-doc"/></svg></div><div class="mid"><div class="t">${d[0]}</div><div class="s">${d[1]}</div></div><button class="link" onclick="toast('فتح المستند')"><svg class="i" style="width:18px;height:18px"><use href="#i-down"/></svg></button></div>`).join("");
+}
+
+function drawChart(){
+  const svg=$("chart-svg"), W=340, H=200, padT=26, padB=46, padX=14;
+  const qs = P.quarters.slice().reverse(); // Q1..Q4 chronological (rendered RTL: first on the right)
+  const vals = qs.map(q=>q.st==="calc"?0:q.mine);
+  const max = Math.max(...vals,0), min = Math.min(...vals,0);
+  const span = (max-min)||1, plotH = H-padT-padB;
+  const y0 = padT + plotH*(max/span);
+  const slot = (W-padX*2)/4, bw = 30;
+  let g = `<line x1="${padX}" x2="${W-padX}" y1="${y0}" y2="${y0}" stroke="#D9D3C6" stroke-width="1"/>`;
+  qs.forEach((q,i)=>{
+    const cx = W - padX - slot*(i+.5); // RTL order
+    const x = cx - bw/2;
+    if(q.st==="calc"){
+      g += `<rect x="${x}" y="${y0-26}" width="${bw}" height="26" rx="4" fill="none" stroke="#C9C2B3" stroke-dasharray="3 3"/>
+            <text class="ax" x="${cx}" y="${y0-32}" text-anchor="middle">قيد الاحتساب</text>`;
+    } else {
+      const v=q.mine, h=Math.max(2,Math.abs(v)/span*plotH), pos=v>=0;
+      const yy = pos ? y0-h : y0;
+      const fill = pos ? (q.st==="paid" ? "var(--emerald)" : "var(--brass)") : "var(--loss)";
+      // 4px rounded data-end, square at baseline
+      const r=4, path = pos
+        ? `M${x},${y0} V${yy+r} Q${x},${yy} ${x+r},${yy} H${x+bw-r} Q${x+bw},${yy} ${x+bw},${yy+r} V${y0} Z`
+        : `M${x},${y0} V${y0+h-r} Q${x},${y0+h} ${x+r},${y0+h} H${x+bw-r} Q${x+bw},${y0+h} ${x+bw},${y0+h-r} V${y0} Z`;
+      g += `<path class="bar-r" d="${path}" fill="${fill}" style="transform-origin:center ${pos?'bottom':'top'};transform:scaleY(0)"/>`;
+      const ly = pos ? yy-7 : y0+h+14;
+      g += `<text class="lab" x="${cx}" y="${ly}" text-anchor="middle" direction="ltr">${short(v)}</text>`;
+    }
+    g += `<text class="ax" x="${cx}" y="${H-8}" text-anchor="middle">${q.k} 2026</text>`;
+    g += `<rect class="hit" x="${cx-slot/2}" y="0" width="${slot}" height="${H}" data-qi="${P.quarters.indexOf(q)}" data-cx="${cx}"/>`;
+  });
+  svg.innerHTML = g;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>svg.querySelectorAll(".bar-r").forEach((b,i)=>{ b.style.transitionDelay=(i*90)+"ms"; b.style.transform="scaleY(1)"; })));
+}
+function short(v){ return (v<0?"−":"") + Math.round(Math.abs(v)).toLocaleString("en-US"); }
+
+function showTip(rect){
+  const q=P.quarters[+rect.dataset.qi], tip=$("tip"), box=$("chart").getBoundingClientRect(), svgBox=$("chart-svg").getBoundingClientRect();
+  const sx = svgBox.width/340;
+  let body = q.st==="calc" ? "قيد الاحتساب" : q.st==="loss" ? `نصيبك من الخسارة<br><b class="num">${fmt(q.mine)}</b> ${P.cur}` : `نصيبك من الربع<br><b class="num">${fmt(q.mine)}</b> ${P.cur}`;
+  tip.innerHTML = `${q.q}<br>${body}`;
+  tip.style.left = (svgBox.left - box.left + (+rect.dataset.cx)*sx) + "px";
+  tip.style.top = "14px";
+  tip.classList.add("show");
 }
 
 function openSheet(i){
-  const q = cur.quarters[i]; if(q.status==="calc") return;
-  const s = STATUS[q.status];
-  let html = `<div class="grab"></div><div class="proj"><div><h3>${q.q}</h3><div class="muted">مشروع ${cur.name} · اعتُمد ${q.approved}</div></div><span class="badge ${s.c}">${s.t}</span></div><div class="calc">`;
-  if(q.net >= 0){
-    html += `<div class="r"><span>صافي ربح المشروع في الربع</span><span class="n">${money(q.net)}</span></div>
-      <div class="r"><span>حصة الممولين (${cur.pool}%)</span><span class="n">${money(q.pool)}</span></div>
-      <div class="r"><span>نسبتك من حصة الممولين</span><span class="n">${q.share.toFixed(2)}%</span></div>
-      <div class="r sub"><span>حسب رأس مالك وعدد أيامه في المشروع خلال الربع</span><span></span></div>
-      <div class="r"><span>نصيبك من الربع</span><span class="n">${money(q.mine)}</span></div>`;
-    if(q.carriedIn<0) html += `<div class="r neg"><span>جبر خسارة مرحّلة من الربع السابق</span><span class="n">${money(q.carriedIn)}</span></div>`;
-    html += `<div class="r tot"><span>الربح المعتمد القابل للتوزيع</span><span class="n">${money(q.dist)}</span></div></div>`;
+  const q=P.quarters[i]; if(q.st==="calc") return;
+  const s=ST[q.st];
+  let h = `<div class="grab"></div><div class="sh-h"><div><h4>${q.q}</h4><div class="s">مشروع ${P.short} · اعتُمد ${q.approved}</div></div><span class="chip ${s.c}"><i></i>${s.t}</span></div><div class="wf">`;
+  const step = (k,sub,v,w,color,neg) => `<div class="st"><div class="top2"><div class="k">${k}${sub?`<small>${sub}</small>`:""}</div><div class="v" style="${neg?'color:var(--loss)':''}">${v}</div></div>${w!=null?`<div class="track"><div class="fill" data-w="${w}" style="background:${color}"></div></div>`:""}</div>`;
+  if(q.net>=0){
+    const base=q.net;
+    h += step("صافي ربح المشروع في الربع","بعد المصروفات والاحتياطيات المعتمدة", M(q.net), 100, "#BDB5A4");
+    h += step(`حصة الممولين (${P.pool}%)`,"حسب عقد المشروع", M(q.poolAmt), q.poolAmt/base*100, "var(--emerald-2)");
+    h += step(`نصيبك (${q.share.toFixed(2)}% من حصة الممولين)`,"حسب رأس مالك وعدد أيامه في المشروع خلال الربع", M(q.mine), q.mine/base*100, "var(--brass)");
+    if(q.carriedIn<0) h += step("جبر خسارة مرحّلة","من الربع الثاني 2026", M(q.carriedIn), Math.abs(q.carriedIn)/base*100, "var(--loss)", true);
+    h += `<div class="st final"><div class="top2"><div class="k">الربح المعتمد القابل للتوزيع</div><div class="v">${M(q.dist)}</div></div></div></div>`;
   } else {
-    html += `<div class="r neg"><span>صافي نتيجة المشروع في الربع</span><span class="n">${money(q.net)}</span></div>
-      <div class="r"><span>نسبتك من رؤوس الأموال</span><span class="n">${q.share.toFixed(2)}%</span></div>
-      <div class="r neg"><span>نصيبك من الخسارة</span><span class="n">${money(q.mine)}</span></div>
-      <div class="r tot"><span>الربح القابل للتوزيع</span><span class="n">${money(0)}</span></div></div>
-      <p class="expl">لا يُوزَّع ربح في هذا الربع. تُرحَّل الخسارة وتُجبر من أرباح الأرباع القادمة قبل أي توزيع، ولا تُخصم من رأس مالك ما دام المشروع قائمًا.</p>`;
+    const base=Math.abs(q.net);
+    h += step("صافي نتيجة المشروع في الربع","خسارة بعد المراجعة المالية", M(q.net), 100, "var(--loss)", true);
+    h += step(`نصيبك من الخسارة (${q.share.toFixed(2)}%)`,"حسب نسبة رأس مالك من رؤوس أموال المشروع", M(q.mine), Math.abs(q.mine)/base*100, "var(--loss)", true);
+    h += `<div class="st final"><div class="top2"><div class="k">الربح القابل للتوزيع</div><div class="v">${M(0)}</div></div></div></div>`;
+    h += `<div class="explain"><svg class="i"><use href="#i-info"/></svg><span>لا يُوزَّع ربح في هذا الربع. تُرحَّل الخسارة وتُجبر من أرباح الأرباع القادمة قبل أي توزيع، ولا تُخصم من رأس مالك ما دام المشروع قائمًا.</span></div>`;
   }
-  if(q.status==="deferred"){
-    html += `<p class="expl">الربح معتمد ومحفوظ لك. موعد الصرف المتوقع <b>${cur.next.date}</b> بعد التأجيل حسب السيولة (الموعد السابق ${cur.next.old}).</p>`;
+  if(q.st==="def") h += `<div class="explain"><svg class="i"><use href="#i-info"/></svg><span>الربح معتمد ومحفوظ لك. موعد الصرف المتوقع <b>${P.next.day} ${P.next.month}</b> بعد التأجيل حسب السيولة، والموعد السابق كان ${P.next.old}.</span></div>`;
+  if(q.st==="paid"){
+    h += `<div class="proof"><div class="txi" style="background:var(--mint);color:var(--emerald)"><svg class="i"><use href="#i-receipt"/></svg></div><div style="flex:1"><div style="font-weight:600;font-size:13.5px">تم الصرف ${q.paidOn}</div><div class="note" style="margin:0">المرجع <span class="num">${q.ref}</span></div></div><button class="link" onclick="toast('عرض إثبات الصرف')">الإثبات</button></div>`;
+    h += q.confirmed ? `<div class="ok"><svg class="i"><use href="#i-check"/></svg>أكدتَ استلام هذه الدفعة</div>`
+      : `<div class="acts"><button class="btn pri" onclick="confirmQ(${i})"><svg class="i"><use href="#i-check"/></svg>استلمت المبلغ</button><button class="btn sec" onclick="notReceived()">لم يصلني</button></div>`;
   }
-  if(q.status==="paid"){
-    html += `<div class="proof"><span>تم الصرف ${q.paidOn}<br><span class="muted">المرجع ${q.ref}</span></span><a class="link" href="#" onclick="toast('عرض إثبات الصرف');return false">إثبات الصرف</a></div>`;
-    html += q.confirmed
-      ? `<div class="confirmed">✓ أكدت استلام هذه الدفعة</div>`
-      : `<div class="btns"><button class="btn primary" onclick="confirmQ(${i})">استلمت</button><button class="btn" onclick="notReceived()">لم يصلني</button></div>`;
-  }
-  $("sheet").innerHTML = html;
-  $("scrim").style.display="block";
-  requestAnimationFrame(()=>$("sheet").classList.add("open"));
+  $("sheet").innerHTML = h;
+  $("scrim").classList.add("on"); $("sheet").classList.add("on");
+  setTimeout(()=>$("sheet").querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"),120);
 }
-function closeSheet(){ $("sheet").classList.remove("open"); $("scrim").style.display="none"; }
-function confirmQ(i){ cur.quarters[i].confirmed = true; openSheet(i); toast("شكرًا، تم تسجيل تأكيد الاستلام"); }
-function notReceived(){ closeSheet(); toast("تم فتح طلب متابعة، وسيتواصل معك فريق المالية"); }
-function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
+function closeSheet(){ $("sheet").classList.remove("on"); $("scrim").classList.remove("on"); }
+function confirmQ(i){ P.quarters[i].confirmed=true; openSheet(i); toast("شكرًا، سُجّل تأكيد استلامك"); }
+function notReceived(){ closeSheet(); toast("فُتح طلب متابعة، وسيتواصل معك فريق المالية"); }
+function toast(m){ const t=$("toast"); t.innerHTML=`<svg class="i" style="width:18px;height:18px;color:var(--brass-2)"><use href="#i-info"/></svg>${m}`; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2400); }
 
 document.addEventListener("click", e=>{
-  const c = e.target.closest(".chip"); if(c){ cur = projects.find(p=>p.id===c.dataset.id); render(); return; }
-  const q = e.target.closest(".q"); if(q){ openSheet(+q.dataset.i); return; }
-  const n = e.target.closest("nav button"); if(n){
-    document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b===n));
-    document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id==="v-"+n.dataset.v));
-    window.scrollTo(0,0);
+  const sw=e.target.closest("#switch button"); if(sw){ P=projects.find(p=>p.id===sw.dataset.id); render(); return; }
+  const hit=e.target.closest(".hit"); if(hit){ showTip(hit); const q=P.quarters[+hit.dataset.qi]; if(q.st!=="calc") setTimeout(()=>{ $("tip").classList.remove("show"); openSheet(+hit.dataset.qi); },650); return; }
+  const q=e.target.closest(".q"); if(q){ openSheet(+q.dataset.i); return; }
+  const n=e.target.closest("nav button"); if(n){
+    document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b===n));
+    document.querySelectorAll("section.v").forEach(v=>v.classList.toggle("on",v.id==="v-"+n.dataset.v));
+    window.scrollTo({top:0,behavior:"smooth"});
   }
 });
+document.addEventListener("mouseover", e=>{ const hit=e.target.closest(".hit"); if(hit) showTip(hit); });
+$("chart").addEventListener("mouseleave", ()=>$("tip").classList.remove("show"));
 $("scrim").addEventListener("click", closeSheet);
 render();
 </script>
