@@ -223,7 +223,7 @@ main{padding:22px 28px 60px;min-width:0}
       <div class="head">
         <div><h1 id="title">نظرة عامة</h1><div class="sub">الخميس 17 ديسمبر 2026 · الربع الرابع 2026 قيد الاحتساب</div></div>
         <div class="tools">
-          <div class="seg" id="curSeg"><button class="on" data-c="LYD">د.ل · ليبيا</button><button data-c="DZD">د.ج · الجزائر</button></div>
+          <div class="seg" id="curSeg"><button class="on" data-c="LYD">د.ل · ليبيا</button><button data-c="USD">$ · الجزائر</button></div>
           <button class="btn sec" onclick="toast('لديك 4 تنبيهات جديدة')"><svg class="i"><use href="#i-bell"/></svg></button>
           <button class="btn pri" onclick="toast('نموذج إضافة ممول ومشاركة جديدة')"><svg class="i"><use href="#i-plus"/></svg>ممول جديد</button>
         </div>
@@ -318,14 +318,14 @@ const PROJECTS=[
   {id:"P2",name:"أبراج طرابلس الكبرى",co:"زين",c:"LYD",cap:5000000,funded:4500000,pool:55,n:22,q3:"paid",months:["a","r","e"]},
   {id:"P3",name:"توسعة شبكة الجنوب",co:"زين",c:"LYD",cap:3500000,funded:3200000,pool:60,n:16,q3:"wait",q3amt:128400,q3date:"30 ديسمبر 2026",months:["a","a","e"]},
   {id:"P4",name:"مواقع مصراتة",co:"زين",c:"LYD",cap:2600000,funded:2560000,pool:50,n:12,q3:"paid",months:["a","e","p"]},
-  {id:"P5",name:"مواقع وهران",co:"متّين",c:"DZD",cap:30000000,funded:24000000,pool:55,n:9,q3:"paid",months:["a","a","e"]},
-  {id:"P6",name:"أبراج الجزائر العاصمة",co:"متّين",c:"DZD",cap:20000000,funded:20000000,pool:50,n:6,q3:"paid",months:["r","e","p"]}
+  {id:"P5",name:"مواقع وهران",co:"متّين",c:"USD",cap:750000,funded:600000,pool:55,n:9,q3:"paid",months:["a","a","e"]},
+  {id:"P6",name:"أبراج الجزائر العاصمة",co:"متّين",c:"USD",cap:500000,funded:500000,pool:50,n:6,q3:"paid",months:["r","e","p"]}
 ];
 const INV={}; // name -> investor
 function inv(nm, dz){ if(!INV[nm]) INV[nm]={name:nm, parts:[], id:"I"+(Object.keys(INV).length+1)}; return INV[nm]; }
 const confirmPool=["ok","ok","ok","ok","ok","ok","ok","ok","pending","ok","ok","pending"];
 PROJECTS.forEach(p=>{
-  const step = p.c==="DZD"?100000:10000;
+  const step = p.c==="USD"?5000:10000;
   let w = Array.from({length:p.n},()=>0.4+R()*1.6);
   if(p.id==="P1"){ w=null; }
   let caps;
@@ -336,16 +336,16 @@ PROJECTS.forEach(p=>{
     if(p.id==="P1"&&k===0) nm="أحمد سالم";
     else if(p.id==="P5"&&k===0) nm="أحمد سالم";
     else if((p.id==="P3"||p.id==="P4")&&k<3){ const lyd=Object.values(INV).filter(x=>x.parts.some(q=>q.p.c==="LYD"&&q.p.id==="P2")); nm=lyd[k*3]?.name || name(false); }
-    else nm=name(p.c==="DZD");
+    else nm=name(p.c==="USD");
     const I=inv(nm);
     let unpaid=0;
     if(p.id==="P1") unpaid = k===0?22650:+(37350*cap/480000).toFixed(3);
     if(p.id==="P3") unpaid = +(p.q3amt*cap/p.funded).toFixed(3);
-    I.parts.push({p, cap: p.id==="P5"&&k===0?2000000:cap, unpaid, confirm: confirmPool[Math.floor(R()*confirmPool.length)]});
+    I.parts.push({p, cap: p.id==="P5"&&k===0?50000:cap, unpaid, confirm: confirmPool[Math.floor(R()*confirmPool.length)]});
   });
 });
 // fix P5 total after forcing 2,000,000 for أحمد سالم
-(()=>{ const P5=INV["أحمد سالم"].parts.find(x=>x.p.id==="P5"); const others=Object.values(INV).flatMap(i=>i.parts).filter(x=>x.p.id==="P5"&&x!==P5); const rest=24000000-2000000, s=others.reduce((a,b)=>a+b.cap,0); let acc=0; others.forEach((o,i)=>{ o.cap = i<others.length-1 ? Math.round(o.cap/s*rest/100000)*100000 : rest-acc; acc+=o.cap; }); })();
+(()=>{ const P5=INV["أحمد سالم"].parts.find(x=>x.p.id==="P5"); const others=Object.values(INV).flatMap(i=>i.parts).filter(x=>x.p.id==="P5"&&x!==P5); const rest=600000-50000, s=others.reduce((a,b)=>a+b.cap,0); let acc=0; others.forEach((o,i)=>{ o.cap = i<others.length-1 ? Math.round(o.cap/s*rest/5000)*5000 : rest-acc; acc+=o.cap; }); })();
 INV["أحمد سالم"].parts.forEach(x=>x.confirm = x.p.id==="P1"?"pending":"ok");
 // special statuses
 const allParts = Object.values(INV).flatMap(i=>i.parts.map(x=>({i,x})));
@@ -357,7 +357,7 @@ const WD = [ {who:allParts.filter(o=>o.x.p.id==="P2")[1].i.name, p:"P2", amt:150
 
 /* ---------- helpers ---------- */
 let CUR="LYD";
-const CN={LYD:"د.ل",DZD:"د.ج"};
+const CN={LYD:"د.ل",USD:"$"};
 const $=id=>document.getElementById(id);
 const fmt=(n,c=CUR)=>{ const d=c==="LYD"?3:2, a=Math.abs(n); return (n<0?"−":"")+a.toLocaleString("en-US",{minimumFractionDigits:Number.isInteger(+a.toFixed(d))?0:d,maximumFractionDigits:d}); };
 const M=(n,c=CUR)=>`<span class="num">${fmt(n,c)}</span><span class="cur">${CN[c]}</span>`;
@@ -386,7 +386,7 @@ function renderKpis(){
 }
 const FLOW={
   LYD:[{m:"ديسمبر 2026",p:128400,w:150000,e:0},{m:"يناير 2027",p:60000,w:0,e:212000},{m:"فبراير 2027",p:0,w:0,e:0},{m:"مارس 2027",p:0,w:80000,e:0}],
-  DZD:[{m:"ديسمبر 2026",p:0,w:0,e:0},{m:"يناير 2027",p:0,w:0,e:1540000},{m:"فبراير 2027",p:0,w:0,e:0},{m:"مارس 2027",p:0,w:0,e:0}]
+  USD:[{m:"ديسمبر 2026",p:0,w:0,e:0},{m:"يناير 2027",p:0,w:0,e:38500},{m:"فبراير 2027",p:0,w:0,e:0},{m:"مارس 2027",p:0,w:0,e:0}]
 };
 function renderFlow(){
   const d=FLOW[CUR], W=640,H=250,pT=26,pB=34,pX=10, plot=H-pT-pB;
@@ -427,7 +427,7 @@ const APPROVALS=[
   {ic:"i-wallet",bg:"var(--mint)",fg:"var(--emerald-d)",t:"دفعة صرف الربع الثالث 2026 — توسعة شبكة الجنوب",s:"16 ممول · 128,400 د.ل · موعد الصرف 30 ديسمبر 2026",c:"LYD",tag:["صرف أرباح","c-ok"]},
   {ic:"i-out",bg:"var(--brass-soft)",fg:"#8A6412",t:()=>`طلب استرداد — ${WD[1].who}`,s:"80,000 د.ل من مواقع مصراتة · التنفيذ المقترح نهاية الربع الأول 2027",c:"LYD",tag:["استرداد","c-def"]},
   {ic:"i-alert",bg:"var(--loss-soft)",fg:"var(--loss)",t:"مشاركة جديدة تتجاوز السقف — مواقع مصراتة",s:"100,000 د.ل · يرفع التمويل إلى 102.3% من السقف · تخفض نسب 12 ممولًا",c:"LYD",tag:["تجاوز سقف","c-bad"]},
-  {ic:"i-cal",bg:"var(--info-soft)",fg:"var(--info)",t:"نتيجة نوفمبر 2026 — مواقع وهران",s:"صافي ربح 2,940,000 د.ج · أدخلها: كريم المالية",c:"DZD",tag:["نتيجة شهر","c-wait"]}
+  {ic:"i-cal",bg:"var(--info-soft)",fg:"var(--info)",t:"نتيجة نوفمبر 2026 — مواقع وهران",s:"صافي ربح 73,500 $ · أدخلها: كريم المالية",c:"USD",tag:["نتيجة شهر","c-wait"]}
 ];
 function apprItem(a,idx,full){
   const t=typeof a.t==="function"?a.t():a.t;
@@ -449,7 +449,7 @@ function renderClose(){
 }
 function renderAlerts(){
   const A=[];
-  if(CUR==="DZD") A.push(["i-msg","var(--loss-soft)","var(--loss)",`${NOT_RCV} أفاد: لم يصلني`,"دفعة الربع الثالث 2026 · مواقع وهران · طلب متابعة مفتوح منذ يومين"]);
+  if(CUR==="USD") A.push(["i-msg","var(--loss-soft)","var(--loss)",`${NOT_RCV} أفاد: لم يصلني`,"دفعة الربع الثالث 2026 · مواقع وهران · طلب متابعة مفتوح منذ يومين"]);
   if(CUR==="LYD"){
     A.push(["i-doc","var(--brass-soft)","#8A6412","3 ممولين لم يؤكدوا الرصيد الافتتاحي","أبراج طرابلس الكبرى · مضى 9 أيام من فترة الاعتراض (14 يومًا)"]);
     A.push(["i-alert","var(--loss-soft)","var(--loss)","دفعة صرف مسجلة بدون إثبات","مواقع مصراتة · الربع الثالث 2026 · لا تُعتمد قبل إرفاق الإثبات"]);
@@ -493,8 +493,8 @@ function openInvestor(nm){
   const I=INV[nm]; const [bg,fg]=tint(nm);
   const byC=c=>I.parts.filter(x=>x.p.c===c);
   let h=`<div class="dh"><div class="who"><span class="av" style="background:${bg};color:${fg}">${initials(nm)}</span><div><b>${nm}</b><span>${I.parts.length} مشاركات · ممول منذ ${nm==="أحمد سالم"?"يناير 2026":"2025"}</span></div></div><button class="x" onclick="closeDrawer()"><svg class="i"><use href="#i-x"/></svg></button></div>`;
-  ["LYD","DZD"].forEach(c=>{ const ps=byC(c); if(!ps.length) return;
-    h+=`<div class="card" style="margin-top:14px"><div class="ch"><h3>${c==="LYD"?"الدينار الليبي":"الدينار الجزائري"}</h3><span class="aux">${ps.length===1?"مشاركة واحدة":ps.length===2?"مشاركتان":ps.length+" مشاركات"}</span></div>`+
+  ["LYD","USD"].forEach(c=>{ const ps=byC(c); if(!ps.length) return;
+    h+=`<div class="card" style="margin-top:14px"><div class="ch"><h3>${c==="LYD"?"الدينار الليبي":"الدولار الأمريكي"}</h3><span class="aux">${ps.length===1?"مشاركة واحدة":ps.length===2?"مشاركتان":ps.length+" مشاركات"}</span></div>`+
       ps.map(x=>`<div class="item"><div class="ic" style="background:#F1EDE4;color:var(--ink-2)"><svg class="i"><use href="#i-tower"/></svg></div><div class="mid"><div class="t">${x.p.name}</div><div class="s">${x.p.co} · ${CONF[x.confirm][0]}</div></div><div style="text-align:left"><div style="font-weight:700">${M(x.cap,c)}</div><div class="s" style="font-size:11.5px;color:var(--ink-3)">${x.unpaid?"بانتظار الصرف "+fmt(x.unpaid,c):"لا مستحقات"}</div></div></div>`).join("")+`</div>`;
   });
   h+=`<div class="card" style="margin-top:12px"><div class="ch"><h3>آخر النشاط</h3></div>
@@ -520,7 +520,7 @@ function renderProjects(){
 }
 
 /* ---------- simulator ---------- */
-function renderSimSelect(){ $("s-proj").innerHTML=projOf(CUR).map(p=>`<option value="${p.id}">${p.name}</option>`).join(""); if(CUR==="DZD") $("s-amt").value="2000000"; else $("s-amt").value="100000"; sim(); }
+function renderSimSelect(){ $("s-proj").innerHTML=projOf(CUR).map(p=>`<option value="${p.id}">${p.name}</option>`).join(""); if(CUR==="USD") $("s-amt").value="20000"; else $("s-amt").value="100000"; sim(); }
 function sim(){
   const p=PROJECTS.find(x=>x.id===$("s-proj").value); const amt=Math.max(0,+$("s-amt").value.replace(/[^\d]/g,"")||0);
   const after=p.funded+amt, pctB=p.funded/p.cap*100, pctA=after/p.cap*100;
