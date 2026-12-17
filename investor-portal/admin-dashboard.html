@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة — بوابة الممولين</title>
+<link rel="stylesheet" href="fonts/fonts-v2.css">
+<style>
+:root{
+  --paper:#F4F1EA; --card:#fff; --ink:#101B1E; --ink-2:#4A5A5E; --ink-3:#8A979A; --hair:#E7E2D7; --hair-2:#F0ECE3;
+  --deep:#0A2A25; --deep-2:#0F3B34; --emerald:#0B8F6C; --emerald-d:#127A64; --mint:#E2F3EC;
+  --brass:#C7851A; --brass-2:#E6C982; --brass-soft:#F7EED9;
+  --loss:#C2410C; --loss-soft:#FDEBDD; --info:#2563A8; --info-soft:#E3EEFA;
+  --sh:0 1px 0 rgba(16,27,30,.04),0 10px 30px -20px rgba(16,27,30,.35);
+  --num:"Alexandria","Readex",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);font-family:"Readex","DejaVu Sans",sans-serif;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.cur{font-family:"Readex";font-weight:500;font-size:.62em;color:var(--ink-3);margin-inline-start:4px}
+svg.i{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+/* sidebar */
+aside{background:radial-gradient(140% 60% at 100% 0%,#1B5A4F 0%,var(--deep-2) 35%,var(--deep) 100%);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+aside .waves{position:absolute;right:-90px;top:-90px;width:300px;opacity:.35;pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;position:relative;margin-bottom:26px}
+.logo{width:40px;height:40px;border-radius:12px;background:rgba(230,201,130,.14);border:1px solid rgba(230,201,130,.3);display:grid;place-items:center;color:var(--brass-2);font-family:"Alexandria";font-weight:800}
+.brand b{font-family:"Alexandria";font-weight:700;font-size:15px;display:block}
+.brand span{font-size:11.5px;color:rgba(255,255,255,.55)}
+.nav{display:flex;flex-direction:column;gap:4px;position:relative}
+.nav button{display:flex;align-items:center;gap:11px;border:0;background:none;color:rgba(255,255,255,.65);padding:11px 12px;border-radius:12px;cursor:pointer;text-align:right;font-size:14px}
+.nav button:hover{background:rgba(255,255,255,.05)}
+.nav button.on{background:rgba(255,255,255,.1);color:#fff}
+.nav button.on svg{color:var(--brass-2)}
+.nav .cnt{margin-inline-start:auto;background:var(--brass-2);color:var(--deep);font-family:var(--num);font-weight:700;font-size:11px;border-radius:999px;padding:1px 8px}
+.me{margin-top:auto;position:relative;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px}
+.me .av{width:36px;height:36px;border-radius:10px;background:var(--brass-2);color:var(--deep);display:grid;place-items:center;font-family:"Alexandria";font-weight:700}
+.me b{font-size:13px;display:block}.me span{font-size:11px;color:rgba(255,255,255,.55)}
+
+/* main */
+main{padding:22px 28px 60px;min-width:0}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.head h1{margin:0;font-family:"Alexandria";font-weight:700;font-size:23px}
+.head .sub{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;cursor:pointer;font-size:13px;color:var(--ink-2)}
+.seg button.on{background:var(--deep);color:#fff}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:8px 12px;min-width:240px;color:var(--ink-3)}
+.search input{border:0;outline:0;background:none;width:100%;color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn.pri{background:var(--deep);color:#fff}.btn.sec{background:#fff;border:1px solid var(--hair)}.btn.ok{background:var(--emerald);color:#fff}.btn.ghost{background:none;color:var(--ink-2);padding:8px 10px}
+.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+
+.view{display:none}.view.on{display:block}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--card);border-radius:20px;border:1px solid rgba(231,226,215,.8);box-shadow:var(--sh);padding:16px 18px;min-width:0}
+.card h3{margin:0;font-family:"Alexandria";font-weight:700;font-size:15px}
+.card .ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.card .ch .aux{font-size:12px;color:var(--ink-3)}
+.kpi .l{font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:7px}
+.kpi .l .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center}
+.kpi .v{font-size:24px;font-weight:700;margin-top:10px;line-height:1.2}
+.kpi .s{font-size:11.5px;color:var(--ink-3);margin-top:4px}
+.kpi.hero{background:radial-gradient(120% 120% at 100% 0%,#1B5A4F,var(--deep) 70%);color:#fff;border:0}
+.kpi.hero .l{color:rgba(255,255,255,.7)} .kpi.hero .s{color:rgba(255,255,255,.55)} .kpi.hero .cur{color:var(--brass-2)}
+
+.two{grid-template-columns:1.65fr 1fr;margin-top:14px}
+.three{grid-template-columns:1fr 1fr 1fr;margin-top:14px}
+
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-ok{background:var(--mint);color:var(--emerald-d)}.c-wait{background:var(--info-soft);color:var(--info)}.c-def{background:var(--brass-soft);color:#8A6412}.c-bad{background:var(--loss-soft);color:var(--loss)}.c-gray{background:#EFECE5;color:var(--ink-2)}
+
+/* chart */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .ax{font-size:11.5px;fill:var(--ink-3);font-family:"Readex"}
+.chart .tot{font-size:12px;font-weight:700;fill:var(--ink);font-family:var(--num)}
+.chart .seg-r{transition:opacity .15s}
+.chart .grp:hover .seg-r{opacity:.85}
+.tip{position:absolute;pointer-events:none;background:var(--deep);color:#fff;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.7;opacity:0;transition:opacity .12s;white-space:nowrap;box-shadow:0 12px 24px -12px rgba(10,42,37,.6);z-index:3;transform:translate(-50%,-100%)}
+.tip.on{opacity:1}
+.tip .r{display:flex;justify-content:space-between;gap:16px}
+.horizon{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.hz{background:var(--paper);border-radius:14px;padding:10px 12px}
+.hz .l{font-size:11.5px;color:var(--ink-3)}.hz .v{font-weight:700;font-size:16px;margin-top:2px}
+
+/* lists */
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair-2)}
+.item:last-child{border-bottom:0}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.item .mid{flex:1;min-width:0}
+.item .t{font-weight:600;font-size:13.5px}
+.item .s{font-size:12px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+.item .acts{display:flex;gap:6px}
+.lock{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:4px}
+
+/* table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{font-weight:500;color:var(--ink-3);font-size:12px;text-align:right;padding:10px 12px;border-bottom:1px solid var(--hair);white-space:nowrap;position:sticky;top:0;background:#fff;cursor:pointer;user-select:none}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--hair-2);vertical-align:middle;white-space:nowrap}
+.tbl tr.r{cursor:pointer}.tbl tr.r:hover td{background:#FBFAF6}
+.tbl td.n,.tbl th.n{text-align:left}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:"Alexandria";font-weight:700;font-size:12px;flex:none}
+.who b{font-weight:600;display:block}.who span{font-size:11.5px;color:var(--ink-3)}
+.tbl-wrap{overflow:auto;max-height:620px;margin:0 -18px -16px;padding:0 6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--hair);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;color:var(--ink-2)}
+.filters button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.filters button b{font-family:var(--num);margin-inline-start:4px}
+
+/* projects */
+.proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.proj h4{margin:0;font-family:"Alexandria";font-weight:700;font-size:15px}
+.proj .co{font-size:12px;color:var(--ink-3);margin-top:2px}
+.cap{margin:14px 0 6px}
+.cap .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2)}
+.track{height:10px;background:#F1EDE4;border-radius:5px;overflow:hidden;margin-top:6px;display:flex}
+.track span{height:100%;border-radius:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:var(--paper);border-radius:12px;padding:8px 10px}
+.stats .l{font-size:11px;color:var(--ink-3)}.stats .v{font-weight:700;font-size:14px}
+.months{display:flex;gap:6px;margin-top:12px;align-items:center;font-size:11.5px;color:var(--ink-3)}
+.mo{flex:1;text-align:center;border-radius:10px;padding:6px 4px;font-size:11.5px}
+.mo.a{background:var(--mint);color:var(--emerald-d)}.mo.r{background:var(--info-soft);color:var(--info)}.mo.e{background:#EFECE5;color:var(--ink-2)}.mo.p{background:#fff;border:1px dashed var(--hair);color:var(--ink-3)}
+
+/* simulator */
+.sim{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;color:var(--ink-2)}
+.field select,.field input{border:1px solid var(--hair);border-radius:12px;padding:10px 12px;background:#fff;outline:0}
+.field input{font-family:var(--num);direction:ltr;text-align:right}
+.verdict{border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;display:flex;gap:10px}
+.verdict.ok{background:var(--mint);color:#0B5B47}.verdict.warn{background:var(--loss-soft);color:#8A2E08}
+.dil td{padding:8px 10px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,20,20,.45);opacity:0;pointer-events:none;transition:.25s;z-index:10}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;height:100vh;width:min(440px,100%);background:var(--paper);z-index:11;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:20px}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:flex-start}
+.dh .who .av{width:52px;height:52px;border-radius:15px;font-size:17px}
+.dh .who b{font-family:"Alexandria";font-size:18px}
+.x{border:0;background:#fff;border:1px solid var(--hair);width:38px;height:38px;border-radius:12px;cursor:pointer;display:grid;place-items:center}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,160%);visibility:hidden;background:var(--deep);color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;z-index:30;transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;gap:8px;align-items:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.foot{text-align:center;font-size:11px;color:var(--ink-3);margin-top:22px}
+.mtop{display:none}
+
+@media (max-width:1180px){ .kpis{grid-template-columns:repeat(3,1fr)} .two,.three{grid-template-columns:1fr} }
+@media (max-width:820px){
+  .shell{grid-template-columns:1fr}
+  aside{display:none}
+  .mtop{display:flex;position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:12px 14px;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .mtop button{flex:none;border:0;background:none;color:rgba(255,255,255,.65);padding:8px 12px;border-radius:10px;font-size:13px}
+  .mtop button.on{background:rgba(255,255,255,.12);color:var(--brass-2)}
+  main{padding:16px 14px 40px}
+  .kpis{grid-template-columns:1fr 1fr} .kpi.hero{grid-column:1/-1}
+  .sim{grid-template-columns:1fr} .search{min-width:0;flex:1} .horizon{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5.5-5-6.5"/></symbol>
+  <symbol id="i-tower" viewBox="0 0 24 24"><path d="M12 7 8 21M12 7l4 14M9.5 15h5M10.5 11h3"/><circle cx="12" cy="5" r="1.5"/><path d="M7.5 2.5a6.5 6.5 0 0 0 0 5M16.5 2.5a6.5 6.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9 3h6l-1 7h3a2 2 0 0 1 2 2v3H5v-3a2 2 0 0 1 2-2h3z"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16" cy="14" r="1.2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E2F3EC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0B8F6C" stroke-width="2.2"/></pattern>
+</svg>
+
+<div class="shell">
+  <aside>
+    <svg class="waves" viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="#E6C982"><circle cx="220" cy="80" r="40" opacity=".6"/><circle cx="220" cy="80" r="78" opacity=".4"/><circle cx="220" cy="80" r="118" opacity=".25"/><circle cx="220" cy="80" r="160" opacity=".12"/></g></svg>
+    <div class="brand"><div class="logo">ز م</div><div><b>بوابة الممولين</b><span>زين ومتّين · الإدارة</span></div></div>
+    <div class="nav" id="nav">
+      <button class="on" data-v="overview"><svg class="i"><use href="#i-grid"/></svg>نظرة عامة</button>
+      <button data-v="investors"><svg class="i"><use href="#i-users"/></svg>الممولون</button>
+      <button data-v="projects"><svg class="i"><use href="#i-tower"/></svg>المشاريع</button>
+      <button data-v="approvals"><svg class="i"><use href="#i-stamp"/></svg>الاعتمادات<span class="cnt" id="appr-cnt">4</span></button>
+      <button data-v="sim"><svg class="i"><use href="#i-flask"/></svg>محاكي التمويل</button>
+    </div>
+    <div class="me"><div class="av">ن ز</div><div><b>نزار زبون</b><span>المعتمد · صاحب الشركة</span></div></div>
+  </aside>
+
+  <div>
+    <div class="mtop" id="mtop">
+      <button class="on" data-v="overview">نظرة عامة</button><button data-v="investors">الممولون</button><button data-v="projects">المشاريع</button><button data-v="approvals">الاعتمادات</button><button data-v="sim">المحاكي</button>
+    </div>
+    <main>
+      <div class="head">
+        <div><h1 id="title">نظرة عامة</h1><div class="sub">الخميس 17 ديسمبر 2026 · الربع الرابع 2026 قيد الاحتساب</div></div>
+        <div class="tools">
+          <div class="seg" id="curSeg"><button class="on" data-c="LYD">د.ل · ليبيا</button><button data-c="DZD">د.ج · الجزائر</button></div>
+          <button class="btn sec" onclick="toast('لديك 4 تنبيهات جديدة')"><svg class="i"><use href="#i-bell"/></svg></button>
+          <button class="btn pri" onclick="toast('نموذج إضافة ممول ومشاركة جديدة')"><svg class="i"><use href="#i-plus"/></svg>ممول جديد</button>
+        </div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <section class="view on" id="v-overview">
+        <div class="grid kpis" id="kpis"></div>
+        <div class="grid two">
+          <div class="card">
+            <div class="ch"><h3>التدفقات الخارجة القادمة</h3><span class="aux">مبالغ مستحقة للممولين حسب الشهر</span></div>
+            <div class="legend"><span><i style="background:#0B8F6C"></i>أرباح معتمدة</span><span><i style="background:#C7851A"></i>استرداد رأس مال</span><span><i style="background:url(#);background-image:repeating-linear-gradient(45deg,#0B8F6C 0 2px,#E2F3EC 2px 5px)"></i>أرباح الربع الرابع (تقدير داخلي)</span></div>
+            <div class="chart" id="flow"><svg id="flow-svg" viewBox="0 0 640 250" role="img" aria-label="التدفقات الخارجة القادمة حسب الشهر"></svg><div class="tip" id="tip"></div></div>
+            <div class="horizon" id="horizon"></div>
+          </div>
+          <div class="card">
+            <div class="ch"><h3>بانتظار اعتمادك</h3><button class="btn ghost sm" onclick="go('approvals')">الكل</button></div>
+            <div id="appr-mini"></div>
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <div class="ch"><h3>إغلاق الربع الرابع 2026</h3><span class="aux">نتائج الأشهر لكل مشروع</span></div>
+            <div id="close"></div>
+          </div>
+          <div class="card">
+            <div class="ch"><h3>تنبيهات</h3><span class="aux" id="alert-cnt"></span></div>
+            <div id="alerts"></div>
+          </div>
+        </div>
+        <p class="foot">نموذج توضيحي ببيانات افتراضية</p>
+      </section>
+
+      <!-- INVESTORS -->
+      <section class="view" id="v-investors">
+        <div class="card">
+          <div class="ch" style="flex-wrap:wrap">
+            <div class="filters" id="filters"></div>
+            <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" placeholder="بحث بالاسم أو المشروع"></label>
+          </div>
+          <div class="tbl-wrap"><table class="tbl" id="tbl"></table></div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="view" id="v-projects"><div class="grid three" id="projects" style="margin-top:0"></div></section>
+
+      <!-- APPROVALS -->
+      <section class="view" id="v-approvals">
+        <div class="card"><div class="ch"><h3>طلبات الاعتماد</h3><span class="lock"><svg class="i" style="width:14px;height:14px"><use href="#i-lock"/></svg>لا تظهر لك العمليات التي أنشأتها بنفسك</span></div><div id="appr-full"></div></div>
+      </section>
+
+      <!-- SIMULATOR -->
+      <section class="view" id="v-sim">
+        <div class="card">
+          <div class="ch"><h3>محاكي مشاركة جديدة</h3><span class="aux">قبل قبول أي مبلغ جديد في مشروع</span></div>
+          <div class="sim">
+            <div>
+              <div class="field"><label>المشروع</label><select id="s-proj"></select></div>
+              <div class="field"><label>المبلغ المقترح</label><input id="s-amt" inputmode="numeric" value="100000"></div>
+              <div class="cap"><div class="row"><span>استخدام سقف التمويل</span><span class="num" id="s-capv"></span></div><div class="track" id="s-track"></div></div>
+              <div id="s-verdict" style="margin-top:14px"></div>
+            </div>
+            <div>
+              <div style="font-size:12.5px;color:var(--ink-2);margin-bottom:8px">أثر المبلغ على نسب الممولين الحاليين من حصة الممولين</div>
+              <table class="tbl dil" id="s-dil"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- deterministic demo data ---------- */
+function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const R = rng(11);
+const first=["محمد","أحمد","علي","خالد","عمر","سالم","عبدالله","مصطفى","يوسف","إبراهيم","حسين","طارق","فرج","عادل","صالح","نوري","جمال","منصور","ناصر","فتحي","رمضان","الهادي","المبروك","عبدالرحمن","مفتاح","سليمان","هشام","وليد","أنور","بشير"];
+const last=["الفيتوري","المصراتي","الورفلي","بن عمر","الزوي","الترهوني","القذافي","الشريف","المقريف","العبيدي","الككلي","السويحلي","البرعصي","الغرياني","الزنتاني","بالحاج","الطرابلسي","المنفي","الدرسي","الحاسي","بن صالح","الشلماني","العرفي","المجبري","التاجوري"];
+const dzFirst=["كريم","ياسين","رضا","سمير","نبيل","عمار","مراد","بلال","حمزة","فاروق"], dzLast=["بوزيد","بن علي","حمادي","بلقاسم","زروقي","بوعلام","مسعودي","سعداوي","قاسمي","عياد"];
+const pick=a=>a[Math.floor(R()*a.length)];
+const used=new Set(["أحمد سالم"]);
+function name(dz){ let n; do{ n=(dz?pick(dzFirst)+" "+pick(dzLast):pick(first)+" "+pick(last)); }while(used.has(n)); used.add(n); return n; }
+
+const PROJECTS=[
+  {id:"P1",name:"صيانة مواقع الغرب",co:"زين",c:"LYD",cap:800000,funded:780000,pool:60,n:4,q3:"def",q3amt:60000,q3date:"15 يناير 2027",months:["a","a","r"]},
+  {id:"P2",name:"أبراج طرابلس الكبرى",co:"زين",c:"LYD",cap:5000000,funded:4500000,pool:55,n:22,q3:"paid",months:["a","r","e"]},
+  {id:"P3",name:"توسعة شبكة الجنوب",co:"زين",c:"LYD",cap:3500000,funded:3200000,pool:60,n:16,q3:"wait",q3amt:128400,q3date:"30 ديسمبر 2026",months:["a","a","e"]},
+  {id:"P4",name:"مواقع مصراتة",co:"زين",c:"LYD",cap:2600000,funded:2560000,pool:50,n:12,q3:"paid",months:["a","e","p"]},
+  {id:"P5",name:"مواقع وهران",co:"متّين",c:"DZD",cap:30000000,funded:24000000,pool:55,n:9,q3:"paid",months:["a","a","e"]},
+  {id:"P6",name:"أبراج الجزائر العاصمة",co:"متّين",c:"DZD",cap:20000000,funded:20000000,pool:50,n:6,q3:"paid",months:["r","e","p"]}
+];
+const INV={}; // name -> investor
+function inv(nm, dz){ if(!INV[nm]) INV[nm]={name:nm, parts:[], id:"I"+(Object.keys(INV).length+1)}; return INV[nm]; }
+const confirmPool=["ok","ok","ok","ok","ok","ok","ok","ok","pending","ok","ok","pending"];
+PROJECTS.forEach(p=>{
+  const step = p.c==="DZD"?100000:10000;
+  let w = Array.from({length:p.n},()=>0.4+R()*1.6);
+  if(p.id==="P1"){ w=null; }
+  let caps;
+  if(p.id==="P1") caps=[300000,200000,150000,130000];
+  else { const s=w.reduce((a,b)=>a+b,0); caps=w.map(x=>Math.max(step,Math.round(x/s*p.funded/step)*step)); caps[caps.length-1]+=p.funded-caps.reduce((a,b)=>a+b,0); }
+  caps.forEach((cap,k)=>{
+    let nm;
+    if(p.id==="P1"&&k===0) nm="أحمد سالم";
+    else if(p.id==="P5"&&k===0) nm="أحمد سالم";
+    else if((p.id==="P3"||p.id==="P4")&&k<3){ const lyd=Object.values(INV).filter(x=>x.parts.some(q=>q.p.c==="LYD"&&q.p.id==="P2")); nm=lyd[k*3]?.name || name(false); }
+    else nm=name(p.c==="DZD");
+    const I=inv(nm);
+    let unpaid=0;
+    if(p.id==="P1") unpaid = k===0?22650:+(37350*cap/480000).toFixed(3);
+    if(p.id==="P3") unpaid = +(p.q3amt*cap/p.funded).toFixed(3);
+    I.parts.push({p, cap: p.id==="P5"&&k===0?2000000:cap, unpaid, confirm: confirmPool[Math.floor(R()*confirmPool.length)]});
+  });
+});
+// fix P5 total after forcing 2,000,000 for أحمد سالم
+(()=>{ const P5=INV["أحمد سالم"].parts.find(x=>x.p.id==="P5"); const others=Object.values(INV).flatMap(i=>i.parts).filter(x=>x.p.id==="P5"&&x!==P5); const rest=24000000-2000000, s=others.reduce((a,b)=>a+b.cap,0); let acc=0; others.forEach((o,i)=>{ o.cap = i<others.length-1 ? Math.round(o.cap/s*rest/100000)*100000 : rest-acc; acc+=o.cap; }); })();
+INV["أحمد سالم"].parts.forEach(x=>x.confirm = x.p.id==="P1"?"pending":"ok");
+// special statuses
+const allParts = Object.values(INV).flatMap(i=>i.parts.map(x=>({i,x})));
+allParts.find(o=>o.x.p.id==="P5"&&o.i.name!=="أحمد سالم").x.confirm="notrcv";
+allParts.filter(o=>o.x.p.id==="P2").slice(4,7).forEach(o=>o.x.confirm="opening");
+const NOT_RCV = allParts.find(o=>o.x.confirm==="notrcv").i.name;
+const WD = [ {who:allParts.filter(o=>o.x.p.id==="P2")[1].i.name, p:"P2", amt:150000, st:"approved", date:"31 ديسمبر 2026"},
+             {who:allParts.filter(o=>o.x.p.id==="P4")[5].i.name, p:"P4", amt:80000, st:"review", date:"31 مارس 2027"} ];
+
+/* ---------- helpers ---------- */
+let CUR="LYD";
+const CN={LYD:"د.ل",DZD:"د.ج"};
+const $=id=>document.getElementById(id);
+const fmt=(n,c=CUR)=>{ const d=c==="LYD"?3:2, a=Math.abs(n); return (n<0?"−":"")+a.toLocaleString("en-US",{minimumFractionDigits:Number.isInteger(+a.toFixed(d))?0:d,maximumFractionDigits:d}); };
+const M=(n,c=CUR)=>`<span class="num">${fmt(n,c)}</span><span class="cur">${CN[c]}</span>`;
+const compact=(n)=>{ const a=Math.abs(n); return a>=1e6?(n/1e6).toFixed(a>=1e7?1:2).replace(/\.0+$/,"")+" مليون":a>=1e3?Math.round(n/1e3).toLocaleString("en-US")+" ألف":String(n); };
+const initials=n=>n.split(" ").map(w=>w.replace(/^ال/,"")[0]).slice(0,2).join(" ");
+const tint=n=>{ const h=[["#E2F3EC","#0B6B52"],["#F7EED9","#8A6412"],["#E3EEFA","#2563A8"],["#EFE7F6","#6B3FA0"],["#FDEBDD","#A2390B"]]; let s=0; for(const ch of n) s+=ch.charCodeAt(0); return h[s%h.length]; };
+const projOf=c=>PROJECTS.filter(p=>p.c===c);
+const partsOf=c=>allParts.filter(o=>o.x.p.c===c);
+const CONF={ok:["أكّد الاستلام","c-ok"],pending:["لم يؤكد بعد","c-gray"],notrcv:["أفاد: لم يصلني","c-bad"],opening:["الرصيد الافتتاحي بانتظار تأكيده","c-def"]};
+
+/* ---------- overview ---------- */
+function renderKpis(){
+  const ps=partsOf(CUR), pr=projOf(CUR);
+  const capital=pr.reduce((a,p)=>a+p.funded,0), capCap=pr.reduce((a,p)=>a+p.cap,0);
+  const investors=new Set(ps.map(o=>o.i.name)).size;
+  const unpaid=ps.reduce((a,o)=>a+o.x.unpaid,0);
+  const wd=WD.filter(w=>PROJECTS.find(p=>p.id===w.p).c===CUR&&w.st==="approved").reduce((a,w)=>a+w.amt,0);
+  const issues=ps.filter(o=>o.x.confirm==="notrcv"||o.x.confirm==="opening").length;
+  const k=(cls,ic,icbg,icfg,l,v,s)=>`<div class="card kpi ${cls}"><div class="l"><span class="ic" style="background:${icbg};color:${icfg}"><svg class="i" style="width:16px;height:16px"><use href="#${ic}"/></svg></span>${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  $("kpis").innerHTML =
+    k("hero","i-wallet","rgba(230,201,130,.15)","#E6C982","رأس المال القائم",M(capital),`${Math.round(capital/capCap*100)}% من سقوف ${pr.length} مشاريع`)+
+    k("","i-users","var(--info-soft)","var(--info)","الممولون",`<span class="num">${investors}</span>`,`${ps.length} مشاركة نشطة`)+
+    k("","i-cal","var(--brass-soft)","#8A6412","أرباح معتمدة غير مدفوعة",M(unpaid),unpaid?"منها مؤجل حسب السيولة":"لا توجد مبالغ معلقة")+
+    k("","i-out","var(--mint)","var(--emerald-d)","استرداد معتمد ومجدول",M(wd),wd?"يُنفذ نهاية الربع الرابع":"لا توجد طلبات معتمدة")+
+    k("","i-alert","var(--loss-soft)","var(--loss)","حالات تحتاج متابعة",`<span class="num">${issues}</span>`,"لم يصلني · أرصدة افتتاحية");
+}
+const FLOW={
+  LYD:[{m:"ديسمبر 2026",p:128400,w:150000,e:0},{m:"يناير 2027",p:60000,w:0,e:212000},{m:"فبراير 2027",p:0,w:0,e:0},{m:"مارس 2027",p:0,w:80000,e:0}],
+  DZD:[{m:"ديسمبر 2026",p:0,w:0,e:0},{m:"يناير 2027",p:0,w:0,e:1540000},{m:"فبراير 2027",p:0,w:0,e:0},{m:"مارس 2027",p:0,w:0,e:0}]
+};
+function renderFlow(){
+  const d=FLOW[CUR], W=640,H=250,pT=26,pB=34,pX=10, plot=H-pT-pB;
+  const raw=Math.max(...d.map(x=>x.p+x.w+x.e),1), mag=Math.pow(10,Math.floor(Math.log10(raw))), max=[1,2,2.5,3,4,5,6,8,10].map(k=>k*mag).find(v=>v>=raw*1.06);
+  const slot=(W-pX*2)/d.length, bw=Math.min(78,slot*.46);
+  let g="";
+  [0,.5,1].forEach(t=>{ const y=pT+plot*(1-t); g+=`<line x1="${pX}" x2="${W-pX}" y1="${y}" y2="${y}" stroke="${t?'#F0ECE3':'#D9D3C6'}" stroke-width="1"/>`; if(t) g+=`<text class="ax" x="${W-pX}" y="${y-5}" text-anchor="start">${compact(max*t)}</text>`; });
+  d.forEach((x,i)=>{
+    const cx=W-pX-slot*(i+.5), xx=cx-bw/2;
+    let y=pT+plot; const segs=[["p","#0B8F6C",x.p],["w","#C7851A",x.w],["e","url(#hatch)",x.e]].filter(s=>s[2]>0);
+    g+=`<g class="grp" data-i="${i}">`;
+    segs.forEach((s,k)=>{
+      const h=s[2]/max*plot, top=k===segs.length-1;
+      const yy=y-h+(k?2:0), hh=h-(k?2:0);
+      if(top){ const r=4; g+=`<path class="seg-r" d="M${xx},${yy+hh} V${yy+r} Q${xx},${yy} ${xx+r},${yy} H${xx+bw-r} Q${xx+bw},${yy} ${xx+bw},${yy+r} V${yy+hh} Z" fill="${s[1]}" ${s[0]==="e"?'stroke="#0B8F6C" stroke-width="1"':''}/>`; }
+      else g+=`<rect class="seg-r" x="${xx}" y="${yy}" width="${bw}" height="${hh}" fill="${s[1]}"/>`;
+      y-=h;
+    });
+    const tot=x.p+x.w+x.e;
+    g+= tot ? `<text class="tot" x="${cx}" y="${y-8}" text-anchor="middle">${fmt(tot)}</text>` : `<text class="ax" x="${cx}" y="${pT+plot-8}" text-anchor="middle">لا مستحقات</text>`;
+    g+=`<text class="ax" x="${cx}" y="${H-10}" text-anchor="middle">${x.m}</text><rect x="${cx-slot/2}" y="0" width="${slot}" height="${H}" fill="transparent" data-i="${i}" class="hit"/></g>`;
+  });
+  $("flow-svg").innerHTML=g;
+  const approved=d.reduce((a,x)=>a+x.p+x.w,0);
+  const in30=d[0].p+d[0].w, in60=in30+d[1].p+d[1].w;
+  $("horizon").innerHTML=[["خلال 7 أيام",0],["خلال 30 يومًا",in30],["خلال 60 يومًا",in60],["خلال 90 يومًا",approved]].map(h=>`<div class="hz"><div class="l">${h[0]}</div><div class="v">${M(h[1])}</div></div>`).join("");
+}
+function tipFlow(i,evt){
+  const x=FLOW[CUR][i], box=$("flow").getBoundingClientRect(), sv=$("flow-svg").getBoundingClientRect();
+  const slot=(640-20)/4, cx=640-10-slot*(i+.5);
+  const row=(l,c,v)=>`<div class="r"><span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${c};margin-inline-end:6px"></span>${l}</span><b class="num">${fmt(v)}</b></div>`;
+  $("tip").innerHTML=`<b>${x.m}</b>${row("أرباح معتمدة","#0B8F6C",x.p)}${row("استرداد رأس مال","#C7851A",x.w)}${row("تقدير الربع الرابع","#8CC7B5",x.e)}`;
+  $("tip").style.left=(sv.left-box.left+cx*sv.width/640)+"px"; $("tip").style.top="40px"; $("tip").classList.add("on");
+}
+
+const APPROVALS=[
+  {ic:"i-cal",bg:"var(--info-soft)",fg:"var(--info)",t:"نتيجة نوفمبر 2026 — أبراج طرابلس الكبرى",s:"صافي ربح 412,300 د.ل · أدخلتها: سارة المالية · مرفق 3 مستندات",c:"LYD",tag:["نتيجة شهر","c-wait"]},
+  {ic:"i-wallet",bg:"var(--mint)",fg:"var(--emerald-d)",t:"دفعة صرف الربع الثالث 2026 — توسعة شبكة الجنوب",s:"16 ممول · 128,400 د.ل · موعد الصرف 30 ديسمبر 2026",c:"LYD",tag:["صرف أرباح","c-ok"]},
+  {ic:"i-out",bg:"var(--brass-soft)",fg:"#8A6412",t:()=>`طلب استرداد — ${WD[1].who}`,s:"80,000 د.ل من مواقع مصراتة · التنفيذ المقترح نهاية الربع الأول 2027",c:"LYD",tag:["استرداد","c-def"]},
+  {ic:"i-alert",bg:"var(--loss-soft)",fg:"var(--loss)",t:"مشاركة جديدة تتجاوز السقف — مواقع مصراتة",s:"100,000 د.ل · يرفع التمويل إلى 102.3% من السقف · تخفض نسب 12 ممولًا",c:"LYD",tag:["تجاوز سقف","c-bad"]},
+  {ic:"i-cal",bg:"var(--info-soft)",fg:"var(--info)",t:"نتيجة نوفمبر 2026 — مواقع وهران",s:"صافي ربح 2,940,000 د.ج · أدخلها: كريم المالية",c:"DZD",tag:["نتيجة شهر","c-wait"]}
+];
+function apprItem(a,idx,full){
+  const t=typeof a.t==="function"?a.t():a.t;
+  return `<div class="item" id="ap${idx}"><div class="ic" style="background:${a.bg};color:${a.fg}"><svg class="i"><use href="#${a.ic}"/></svg></div><div class="mid"><div class="t">${t}</div><div class="s">${a.s}</div>${full?`<div style="margin-top:6px"><span class="chip ${a.tag[1]}"><i></i>${a.tag[0]}</span></div>`:""}</div>
+    <div class="acts">${full?`<button class="btn sec sm" onclick="decide(${idx},false)">إرجاع</button>`:""}<button class="btn ok sm" onclick="decide(${idx},true)"><svg class="i" style="width:15px;height:15px"><use href="#i-check"/></svg>اعتماد</button></div></div>`;
+}
+const done=new Set();
+function renderApprovals(){
+  const list=APPROVALS.map((a,i)=>[a,i]).filter(([a,i])=>a.c===CUR&&!done.has(i));
+  $("appr-mini").innerHTML=list.length?list.slice(0,4).map(([a,i])=>apprItem(a,i,false)).join(""):`<div class="item"><div class="ic" style="background:var(--mint);color:var(--emerald-d)"><svg class="i"><use href="#i-check"/></svg></div><div class="mid"><div class="t">لا توجد طلبات معلقة</div></div></div>`;
+  $("appr-full").innerHTML=list.length?list.map(([a,i])=>apprItem(a,i,true)).join(""):`<div class="item"><div class="mid"><div class="t">لا توجد طلبات معلقة</div></div></div>`;
+  $("appr-cnt").textContent=APPROVALS.filter((a,i)=>!done.has(i)).length;
+}
+function decide(i,ok){ done.add(i); renderApprovals(); toast(ok?"تم الاعتماد وسُجّل في سجل التدقيق":"أُرجع الطلب للمدخل مع طلب السبب"); }
+
+function renderClose(){
+  const lbl={a:"معتمد",r:"قيد المراجعة",e:"مُدخل",p:"لم يُدخل"};
+  $("close").innerHTML=projOf(CUR).map(p=>`<div class="item"><div class="ic" style="background:#F1EDE4;color:var(--ink-2)"><svg class="i"><use href="#i-tower"/></svg></div><div class="mid"><div class="t">${p.name}</div><div class="months" style="margin-top:6px">${["أكتوبر","نوفمبر","ديسمبر"].map((m,k)=>`<span class="mo ${p.months[k]}">${m} · ${lbl[p.months[k]]}</span>`).join("")}</div></div></div>`).join("");
+}
+function renderAlerts(){
+  const A=[];
+  if(CUR==="DZD") A.push(["i-msg","var(--loss-soft)","var(--loss)",`${NOT_RCV} أفاد: لم يصلني`,"دفعة الربع الثالث 2026 · مواقع وهران · طلب متابعة مفتوح منذ يومين"]);
+  if(CUR==="LYD"){
+    A.push(["i-doc","var(--brass-soft)","#8A6412","3 ممولين لم يؤكدوا الرصيد الافتتاحي","أبراج طرابلس الكبرى · مضى 9 أيام من فترة الاعتراض (14 يومًا)"]);
+    A.push(["i-alert","var(--loss-soft)","var(--loss)","دفعة صرف مسجلة بدون إثبات","مواقع مصراتة · الربع الثالث 2026 · لا تُعتمد قبل إرفاق الإثبات"]);
+    A.push(["i-cal","var(--info-soft)","var(--info)","صرف مؤجل: صيانة مواقع الغرب","60,000 د.ل · الموعد الجديد 15 يناير 2027 · أُشعر 4 ممولين"]);
+  }
+  A.push(["i-send","var(--mint)","var(--emerald-d)","إشعارات WhatsApp","أُرسلت 41 رسالة هذا الشهر بدون أرقام مالية · 0 فشل"]);
+  $("alerts").innerHTML=A.map(a=>`<div class="item"><div class="ic" style="background:${a[1]};color:${a[2]}"><svg class="i"><use href="#${a[0]}"/></svg></div><div class="mid"><div class="t">${a[3]}</div><div class="s">${a[4]}</div></div></div>`).join("");
+  $("alert-cnt").textContent=A.length+" تنبيهات";
+}
+
+/* ---------- investors ---------- */
+let FILTER="all", SORT={k:"cap",d:-1};
+function invRows(){
+  const q=$("q").value.trim();
+  const map={};
+  partsOf(CUR).forEach(({i,x})=>{ (map[i.name] ||= {i,parts:[]}).parts.push(x); });
+  let rows=Object.values(map).map(r=>({...r, cap:r.parts.reduce((a,x)=>a+x.cap,0), unpaid:r.parts.reduce((a,x)=>a+x.unpaid,0),
+    conf: r.parts.find(x=>x.confirm==="notrcv")?"notrcv":r.parts.find(x=>x.confirm==="opening")?"opening":r.parts.find(x=>x.confirm==="pending")?"pending":"ok"}));
+  const counts={all:rows.length, unpaid:rows.filter(r=>r.unpaid>0).length, pending:rows.filter(r=>r.conf==="pending").length, issue:rows.filter(r=>r.conf==="notrcv"||r.conf==="opening").length};
+  if(FILTER==="unpaid") rows=rows.filter(r=>r.unpaid>0);
+  if(FILTER==="pending") rows=rows.filter(r=>r.conf==="pending");
+  if(FILTER==="issue") rows=rows.filter(r=>r.conf==="notrcv"||r.conf==="opening");
+  if(q) rows=rows.filter(r=>r.i.name.includes(q)||r.parts.some(x=>x.p.name.includes(q)));
+  rows.sort((a,b)=> SORT.k==="name" ? a.i.name.localeCompare(b.i.name,"ar")*SORT.d : (a[SORT.k]-b[SORT.k])*SORT.d);
+  return {rows,counts};
+}
+function renderInvestors(){
+  const {rows,counts}=invRows();
+  $("filters").innerHTML=[["all","الكل"],["unpaid","لهم أرباح بانتظار الصرف"],["pending","لم يؤكدوا الاستلام"],["issue","تحتاج متابعة"]].map(f=>`<button class="${FILTER===f[0]?"on":""}" data-f="${f[0]}">${f[1]}<b>${counts[f[0]]}</b></button>`).join("");
+  const total=projOf(CUR).reduce((a,p)=>a+p.funded,0);
+  const arrow=k=>SORT.k===k?(SORT.d<0?" ↓":" ↑"):"";
+  $("tbl").innerHTML=`<thead><tr><th data-s="name">الممول${arrow("name")}</th><th>المشاريع</th><th class="n" data-s="cap">رأس المال القائم${arrow("cap")}</th><th class="n">من الإجمالي</th><th class="n" data-s="unpaid">معتمد غير مدفوع${arrow("unpaid")}</th><th>حالة التأكيد</th></tr></thead><tbody>`+
+    rows.map(r=>{ const [bg,fg]=tint(r.i.name); const c=CONF[r.conf];
+      return `<tr class="r" data-n="${r.i.name}"><td><div class="who"><span class="av" style="background:${bg};color:${fg}">${initials(r.i.name)}</span><div><b>${r.i.name}</b><span>${r.parts.length>1?r.parts.length+" مشاركات":"مشاركة واحدة"}</span></div></div></td>
+      <td>${r.parts.map(x=>`<span class="chip c-gray" style="margin-inline-end:4px">${x.p.name}</span>`).join("")}</td>
+      <td class="n"><b>${M(r.cap)}</b></td><td class="n"><span class="num" style="color:var(--ink-3)">${(r.cap/total*100).toFixed(1)}%</span></td>
+      <td class="n">${r.unpaid?M(r.unpaid):'<span style="color:var(--ink-3)">—</span>'}</td>
+      <td><span class="chip ${c[1]}"><i></i>${c[0]}</span></td></tr>`; }).join("")+`</tbody>`;
+}
+function openInvestor(nm){
+  const I=INV[nm]; const [bg,fg]=tint(nm);
+  const byC=c=>I.parts.filter(x=>x.p.c===c);
+  let h=`<div class="dh"><div class="who"><span class="av" style="background:${bg};color:${fg}">${initials(nm)}</span><div><b>${nm}</b><span>${I.parts.length} مشاركات · ممول منذ ${nm==="أحمد سالم"?"يناير 2026":"2025"}</span></div></div><button class="x" onclick="closeDrawer()"><svg class="i"><use href="#i-x"/></svg></button></div>`;
+  ["LYD","DZD"].forEach(c=>{ const ps=byC(c); if(!ps.length) return;
+    h+=`<div class="card" style="margin-top:14px"><div class="ch"><h3>${c==="LYD"?"الدينار الليبي":"الدينار الجزائري"}</h3><span class="aux">${ps.length===1?"مشاركة واحدة":ps.length===2?"مشاركتان":ps.length+" مشاركات"}</span></div>`+
+      ps.map(x=>`<div class="item"><div class="ic" style="background:#F1EDE4;color:var(--ink-2)"><svg class="i"><use href="#i-tower"/></svg></div><div class="mid"><div class="t">${x.p.name}</div><div class="s">${x.p.co} · ${CONF[x.confirm][0]}</div></div><div style="text-align:left"><div style="font-weight:700">${M(x.cap,c)}</div><div class="s" style="font-size:11.5px;color:var(--ink-3)">${x.unpaid?"بانتظار الصرف "+fmt(x.unpaid,c):"لا مستحقات"}</div></div></div>`).join("")+`</div>`;
+  });
+  h+=`<div class="card" style="margin-top:12px"><div class="ch"><h3>آخر النشاط</h3></div>
+    <div class="item"><div class="ic" style="background:var(--mint);color:var(--emerald-d)"><svg class="i"><use href="#i-check"/></svg></div><div class="mid"><div class="t">دخل البوابة</div><div class="s">أمس 9:42 م</div></div></div>
+    <div class="item"><div class="ic" style="background:var(--info-soft);color:var(--info)"><svg class="i"><use href="#i-send"/></svg></div><div class="mid"><div class="t">إشعار تأجيل الصرف</div><div class="s">20 نوفمبر 2026 · WhatsApp · وصل</div></div></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button class="btn pri" onclick="toast('جارٍ تجهيز كشف الحساب PDF')"><svg class="i"><use href="#i-doc"/></svg>كشف حساب</button><button class="btn sec" onclick="toast('أُرسل رابط الدخول عبر WhatsApp')"><svg class="i"><use href="#i-send"/></svg>إرسال رابط الدخول</button></div>`;
+  $("drawer").innerHTML=h; $("drawer").classList.add("on"); $("scrim").classList.add("on");
+}
+function closeDrawer(){ $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); }
+
+/* ---------- projects ---------- */
+function renderProjects(){
+  const lbl={a:"معتمد",r:"مراجعة",e:"مُدخل",p:"—"};
+  const q3={paid:["الربع الثالث: مدفوع","c-ok"],def:["الربع الثالث: مؤجل الصرف","c-def"],wait:["الربع الثالث: بانتظار الصرف","c-wait"]};
+  $("projects").innerHTML=projOf(CUR).map(p=>{
+    const n=partsOf(CUR).filter(o=>o.x.p.id===p.id).length, pct=p.funded/p.cap*100;
+    return `<div class="card proj"><div class="top"><div><h4>${p.name}</h4><div class="co">شركة ${p.co} · ${CN[p.c]}</div></div><span class="chip ${q3[p.q3][1]}"><i></i>${q3[p.q3][0]}</span></div>
+      <div class="cap"><div class="row"><span>التمويل مقابل السقف</span><span class="num">${pct.toFixed(1)}%</span></div><div class="track"><span style="width:${pct}%;background:${pct>=97?'var(--brass)':'var(--emerald)'}"></span></div>
+      <div class="row" style="margin-top:6px;color:var(--ink-3)"><span>${M(p.funded)}</span><span>من ${M(p.cap)}</span></div></div>
+      <div class="stats"><div><div class="l">الممولون</div><div class="v num">${n}</div></div><div><div class="l">حصة الممولين</div><div class="v num">${p.pool}%</div></div><div><div class="l">متاح للتمويل</div><div class="v">${compact(p.cap-p.funded)}</div></div></div>
+      <div class="months">${["أكتوبر","نوفمبر","ديسمبر"].map((m,k)=>`<span class="mo ${p.months[k]}">${m}<br>${lbl[p.months[k]]}</span>`).join("")}</div></div>`;
+  }).join("");
+}
+
+/* ---------- simulator ---------- */
+function renderSimSelect(){ $("s-proj").innerHTML=projOf(CUR).map(p=>`<option value="${p.id}">${p.name}</option>`).join(""); if(CUR==="DZD") $("s-amt").value="2000000"; else $("s-amt").value="100000"; sim(); }
+function sim(){
+  const p=PROJECTS.find(x=>x.id===$("s-proj").value); const amt=Math.max(0,+$("s-amt").value.replace(/[^\d]/g,"")||0);
+  const after=p.funded+amt, pctB=p.funded/p.cap*100, pctA=after/p.cap*100;
+  $("s-capv").textContent=pctA.toFixed(1)+"%";
+  $("s-track").innerHTML=`<span style="width:${Math.min(100,pctB)}%;background:var(--emerald);border-radius:5px 0 0 5px"></span><span style="width:${Math.max(0,Math.min(100,pctA)-pctB)}%;background:${pctA>100?'var(--loss)':'var(--brass)'}"></span>`;
+  const over=after>p.cap;
+  $("s-verdict").innerHTML=`<div class="verdict ${over?'warn':'ok'}"><svg class="i"><use href="#${over?'i-alert':'i-check'}"/></svg><span>${over?`المبلغ يتجاوز سقف المشروع بـ <b class="num">${fmt(after-p.cap)}</b> ${CN[p.c]}. يحتاج موافقة المعتمد، لأن التمويل الزائد عن حاجة المشروع يخفض حصص الممولين الحاليين دون زيادة في الربح.`:`ضمن السقف. يتبقى بعد القبول <b class="num">${fmt(p.cap-after)}</b> ${CN[p.c]} متاحة للتمويل.`}</span></div>`;
+  const rows=partsOf(p.c).filter(o=>o.x.p.id===p.id).sort((a,b)=>b.x.cap-a.x.cap).slice(0,6);
+  $("s-dil").innerHTML=`<thead><tr><th>الممول</th><th class="n">النسبة الحالية</th><th class="n">بعد القبول</th><th class="n">التغير</th></tr></thead><tbody>`+
+    rows.map(o=>{ const b=o.x.cap/p.funded*100, a=o.x.cap/after*100; return `<tr><td>${o.i.name}</td><td class="n num">${b.toFixed(2)}%</td><td class="n num">${a.toFixed(2)}%</td><td class="n num" style="color:${a<b?'var(--loss)':'var(--ink-3)'}">${(a-b).toFixed(2)}</td></tr>`; }).join("")+
+    `<tr><td><b>المشاركة الجديدة</b></td><td class="n num">—</td><td class="n num"><b>${(amt/after*100).toFixed(2)}%</b></td><td></td></tr></tbody>`;
+}
+
+/* ---------- shell ---------- */
+const TITLES={overview:"نظرة عامة",investors:"الممولون",projects:"المشاريع",approvals:"الاعتمادات",sim:"محاكي التمويل"};
+function go(v){
+  document.querySelectorAll("#nav button,#mtop button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  $("title").textContent=TITLES[v]; window.scrollTo({top:0});
+}
+function renderAll(){ renderKpis(); renderFlow(); renderApprovals(); renderClose(); renderAlerts(); renderInvestors(); renderProjects(); renderSimSelect(); }
+function toast(m){ const t=$("toast"); t.innerHTML=`<svg class="i" style="width:18px;height:18px;color:var(--brass-2)"><use href="#i-check"/></svg>${m}`; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2400); }
+
+document.addEventListener("click",e=>{
+  const nv=e.target.closest("#nav button,#mtop button"); if(nv){ go(nv.dataset.v); return; }
+  const cs=e.target.closest("#curSeg button"); if(cs){ CUR=cs.dataset.c; document.querySelectorAll("#curSeg button").forEach(b=>b.classList.toggle("on",b===cs)); renderAll(); return; }
+  const f=e.target.closest("#filters button"); if(f){ FILTER=f.dataset.f; renderInvestors(); return; }
+  const th=e.target.closest("th[data-s]"); if(th){ const k=th.dataset.s; SORT = SORT.k===k?{k,d:-SORT.d}:{k,d:k==="name"?1:-1}; renderInvestors(); return; }
+  const tr=e.target.closest("tr.r"); if(tr){ openInvestor(tr.dataset.n); return; }
+  const h=e.target.closest("#flow .hit"); if(h){ tipFlow(+h.dataset.i); return; }
+});
+document.addEventListener("mouseover",e=>{ const h=e.target.closest("#flow .hit"); if(h) tipFlow(+h.dataset.i); });
+$("flow").addEventListener("mouseleave",()=>$("tip").classList.remove("on"));
+$("scrim").addEventListener("click",closeDrawer);
+$("q").addEventListener("input",renderInvestors);
+$("s-proj").addEventListener("change",sim); $("s-amt").addEventListener("input",sim);
+renderAll();
+</script>
+</body>
+</html>
