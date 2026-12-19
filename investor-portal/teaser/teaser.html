@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Maidan Investment — teaser 10s</title>
+<link rel="stylesheet" href="../fonts/fonts-v3.css">
+<style>
+  :root{--ink:#1C1B17;--muted:#6E6A5E;--line:#E4E1DA;--line2:#BDB7AA;--brick:#A63A22;--ok:#3E6B4F;--ok-bg:#E3EBDF;--warn:#8F630D;--warn-bg:#F1E7CC}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  #stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:#fff;color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",sans-serif}
+  .num,.lat{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .abs{position:absolute;will-change:transform,opacity}
+
+  /* persistent masthead */
+  #mast{top:96px;left:90px;right:90px;display:flex;justify-content:space-between;align-items:baseline}
+  #mast .brand{font-size:44px;font-weight:700}
+  #mast .lat{font-size:24px;letter-spacing:.14em;color:var(--muted)}
+  #rule1{top:176px;left:90px;right:90px;height:7px;background:var(--ink);transform-origin:right}
+  #rule2{top:190px;left:90px;right:90px;height:2px;background:var(--brick);transform-origin:right}
+  #cnt{bottom:96px;left:90px;font-size:26px;letter-spacing:.12em;color:var(--muted)}
+  #foot{bottom:96px;right:90px;font-size:26px;color:var(--muted)}
+
+  section{position:absolute;inset:0}
+  #s1{top:90px} #s2,#s3{top:110px}
+  .kick{right:90px;font-size:40px;font-weight:600;color:var(--brick);display:flex;gap:18px;align-items:baseline}
+  .kick .lat{font-size:30px;font-weight:600}
+  .h{right:90px;left:90px;font-size:96px;font-weight:700;line-height:1.25}
+  .sub{right:90px;left:90px;font-size:50px;line-height:1.5;color:var(--muted)}
+  .sub b{color:var(--ink);font-weight:700}
+
+  /* scene 1 */
+  #s1 .kick{top:470px}
+  #capNum{top:575px;right:90px;left:90px;font-size:204px;font-weight:600;letter-spacing:-.03em;line-height:1.1;text-align:right}
+  #s1rule{top:850px;right:90px;left:90px;height:3px;background:var(--ink);transform-origin:right}
+  #s1a{top:900px} #s1b{top:1010px}
+  #s1tiles{top:1220px;right:90px;left:90px;display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink)}
+  #s1tiles>div{padding:26px 0}
+  #s1tiles>div+div{border-inline-start:2px solid var(--line);padding-inline-start:36px}
+  #s1tiles .l{font-size:34px;color:var(--muted);display:flex;align-items:center;gap:14px}
+  #s1tiles .sw{width:22px;height:22px;border:2px solid var(--ink)}
+  #s1tiles .v{font-size:62px;font-weight:600;margin-top:4px}
+
+  /* scene 2 */
+  #s2 .kick{top:330px} #s2h{top:400px}
+  #chart{top:760px;right:90px;left:90px;height:640px}
+  #chart .base{position:absolute;left:0;right:0;top:420px;height:3px;background:var(--ink);transform-origin:right}
+  .bar{position:absolute;width:120px}
+  .bar.pos{bottom:220px;background:var(--ink);transform-origin:bottom}
+  .bar.neg{top:423px;background:var(--brick);transform-origin:top}
+  .bar.dash{bottom:220px;border:3px dashed var(--line2);transform-origin:bottom}
+  .bv{position:absolute;width:260px;text-align:center;font-size:36px;font-weight:600}
+  .bq{position:absolute;width:260px;text-align:center;font-size:30px;color:var(--muted);top:590px}
+  #s2sub{top:1440px}
+
+  /* scene 3 */
+  #s3 .kick{top:330px} #s3h{top:400px}
+  #card{top:690px;right:90px;left:90px;border:3px solid var(--ink);border-radius:8px;background:#fff;padding:44px 48px 48px}
+  #card::before{content:"";position:absolute;inset-inline-start:-3px;top:-3px;bottom:-3px;width:14px;background:var(--brick);border-radius:0 8px 8px 0}
+  #card .top{display:flex;justify-content:space-between;align-items:center}
+  #card .t{font-size:44px;font-weight:700}
+  .chip{font-size:32px;font-weight:600;padding:4px 24px;border-radius:5px;color:var(--ok);background:var(--ok-bg)}
+  #payNum{font-size:150px;font-weight:600;line-height:1.25;letter-spacing:-.02em;text-align:right;margin-top:6px}
+  #card .row{display:flex;justify-content:space-between;font-size:40px;border-top:2px solid var(--line);padding-top:24px;margin-top:14px}
+  #card .row .k{color:var(--muted)} #card .row .v{font-weight:700}
+  #btn{margin-top:36px;height:112px;border:3px solid var(--ink);border-radius:8px;display:grid;place-items:center;font-size:44px;font-weight:700;position:relative;overflow:hidden}
+  #btn .fill{position:absolute;inset:0;background:var(--ok);transform-origin:right}
+  #btn span{position:relative}
+  #s3sub{top:1470px}
+
+  /* curtain + scene 4 */
+  #curtain{inset:0;background:var(--brick);transform-origin:right}
+  #s4 .word{top:640px;right:90px;left:90px;font-size:210px;font-weight:700;line-height:1.15}
+  #s4 .word2{top:880px;right:90px;left:90px;font-size:118px;font-weight:500;line-height:1.2}
+  #s4rule{top:1070px;right:90px;left:90px;height:7px;background:var(--ink);transform-origin:right}
+  #s4rule2{top:1084px;right:90px;left:90px;height:2px;background:var(--brick);transform-origin:right}
+  #s4lat{top:1118px;right:90px;left:90px;font-size:40px;letter-spacing:.2em;font-weight:500;text-align:right}
+  #s4tag{top:1250px;right:90px;left:90px;font-size:56px;line-height:1.5;color:var(--muted)}
+  #s4tag b{color:var(--ink);font-weight:700}
+  #s4chip{top:1480px;right:90px;font-size:40px;font-weight:700;color:#fff;background:var(--ink);padding:10px 40px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs" id="mast"><span class="brand">بوابة الممولين</span><span class="lat">INVESTOR PORTAL</span></div>
+  <div class="abs" id="rule1"></div><div class="abs" id="rule2"></div>
+
+  <section id="s1">
+    <div class="abs kick" id="s1k"><span class="lat">01</span>رأس مالك</div>
+    <div class="abs num" id="capNum">0</div>
+    <div class="abs" id="s1rule"></div>
+    <div class="abs sub" id="s1a"><b>أمامك في كل لحظة،</b></div>
+    <div class="abs sub" id="s1b">لا في رسالة عابرة.</div>
+    <div class="abs" id="s1tiles">
+      <div><div class="l"><i class="sw" style="background:var(--ok)"></i>مدفوع لك فعلًا</div><div class="v num">46,956</div></div>
+      <div><div class="l"><i class="sw" style="background:var(--warn-bg)"></i>معتمد بانتظار الصرف</div><div class="v num">22,650</div></div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="abs kick" id="s2k"><span class="lat">02</span>الأرباح</div>
+    <div class="abs h" id="s2h">كل ربع…<br>بحسابه الكامل</div>
+    <div class="abs" id="chart">
+      <div class="base" id="base"></div>
+      <div class="bar pos" id="b1" style="right:70px;height:400px"></div>
+      <div class="bar neg" id="b2" style="right:305px;height:104px"></div>
+      <div class="bar pos" id="b3" style="right:540px;height:296px"></div>
+      <div class="bar dash" id="b4" style="right:775px;height:150px"></div>
+      <div class="bv num" id="v1" style="right:0;top:-40px">+46,956</div>
+      <div class="bv num" id="v2" style="right:235px;top:540px;color:var(--brick)">−12,000</div>
+      <div class="bv num" id="v3" style="right:470px;top:64px">+34,650</div>
+      <div class="bv" id="v4" style="right:705px;top:205px;color:var(--muted);font-weight:500;font-size:32px">قيد الاحتساب</div>
+      <div class="bq lat" id="q1" style="right:0">Q1</div><div class="bq lat" id="q2" style="right:235px;top:600px"></div>
+      <div class="bq lat" id="q3" style="right:470px">Q3</div><div class="bq lat" id="q4" style="right:705px">Q4</div>
+    </div>
+    <div class="abs sub" id="s2sub"><b>ربحًا كان أو خسارة،</b><br>ترى كيف حُسب نصيبك.</div>
+  </section>
+
+  <section id="s3">
+    <div class="abs kick" id="s3k"><span class="lat">03</span>الصرف</div>
+    <div class="abs h" id="s3h">كم، ومتى،<br>ولماذا.</div>
+    <div class="abs" id="card">
+      <div class="top"><span class="t">الدفعة القادمة</span><span class="chip" id="chip">معتمدة</span></div>
+      <div class="num" id="payNum">0</div>
+      <div class="row" id="row"><span class="k">موعد الصرف</span><span class="v">15 يناير</span></div>
+      <div id="btn"><i class="fill" id="fill"></i><span id="btnT">استلمت</span></div>
+    </div>
+    <div class="abs sub" id="s3sub">وتأكيد الاستلام <b>بضغطة واحدة.</b></div>
+  </section>
+
+  <section id="s4">
+    <div class="abs word" id="w1">ميدان</div>
+    <div class="abs word2" id="w2">للاستثمار</div>
+    <div class="abs" id="s4rule"></div><div class="abs" id="s4rule2"></div>
+    <div class="abs lat" id="s4lat">MAIDAN INVESTMENT</div>
+    <div class="abs" id="s4tag"><b>حساب كل ممول</b><br>بين يديه.</div>
+    <div class="abs" id="s4chip">قريبًا</div>
+  </section>
+
+  <div class="abs" id="curtain"></div>
+  <div class="abs lat" id="cnt">01 / 04</div>
+  <div class="abs" id="foot"></div>
+</div>
+<script>
+var DUR = 10, $ = function(id){ return document.getElementById(id); };
+function cl(x){ return x<0?0:x>1?1:x; }
+function p(t,a,b){ return cl((t-a)/(b-a)); }
+function out3(x){ return 1-Math.pow(1-x,3); }
+function out5(x){ return 1-Math.pow(1-x,5); }
+function io(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+function back(x){ var c=1.70158; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2); }
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+/* rise: fade + slide up into place; leave: fade + slide up out */
+function rise(el,t,a,d,dist){ var e=out5(p(t,a,a+(d||.5))); el.style.opacity=cl(p(t,a,a+(d||.5))*2.2); el.style.transform="translateY("+((1-e)*(dist||70))+"px)"; }
+function scene(el,t,a,b,last){
+  var vis = t>=a && (last || t<b);
+  el.style.visibility = vis ? "visible" : "hidden";
+  var o = last ? 1 : 1-io(p(t,b-.28,b));
+  el.style.opacity = o;
+  el.style.transform = last ? "" : "translateY("+(-90*io(p(t,b-.28,b)))+"px)";
+}
+function sx(el,v){ el.style.transform="scaleX("+v+")"; }
+function sy(el,v){ el.style.transform="scaleY("+v+")"; }
+
+window.seek = function(t){
+  /* masthead: draws in once, hidden under the final lockup */
+  var mastOn = t<7.45;
+  ["mast","rule1","rule2","foot"].forEach(function(id){ $(id).style.visibility = mastOn?"visible":"hidden"; });
+  $("mast").style.opacity = cl(p(t,0,.35)*1.4);
+  sx($("rule1"), out5(p(t,.05,.6))); sx($("rule2"), out5(p(t,.15,.75)));
+  $("foot").style.opacity = cl(p(t,.2,.6));
+  var n = t<2.5?1 : t<5?2 : t<7.45?3 : 4;
+  $("cnt").textContent = "0"+n+" / 04";
+  $("cnt").style.opacity = cl(p(t,.2,.6));
+  $("cnt").style.color = "";
+
+  /* 1 — capital */
+  scene($("s1"),t,0,2.5);
+  rise($("s1k"),t,.12,.45,50);
+  rise($("capNum"),t,.22,.6,110);
+  $("capNum").textContent = fmt(300000*out5(p(t,.25,1.35)));
+  sx($("s1rule"), out5(p(t,.55,1.15)));
+  rise($("s1a"),t,.95,.45,50); rise($("s1b"),t,1.2,.45,50);
+  rise($("s1tiles"),t,1.45,.5,60);
+
+  /* 2 — quarters */
+  scene($("s2"),t,2.5,5);
+  rise($("s2k"),t,2.55,.4,50); rise($("s2h"),t,2.62,.5,70);
+  sx($("base"), out5(p(t,2.8,3.3)));
+  sy($("b1"), back(p(t,3.0,3.45))); sy($("b2"), out5(p(t,3.2,3.6)));
+  sy($("b3"), back(p(t,3.4,3.85))); sy($("b4"), out5(p(t,3.6,3.95)));
+  [["v1",3.3],["v2",3.5],["v3",3.7],["v4",3.85]].forEach(function(x){ rise($(x[0]),t,x[1],.35,26); });
+  [["q1",3.0],["q3",3.4],["q4",3.6]].forEach(function(x){ $(x[0]).style.opacity=cl(p(t,x[1],x[1]+.3)); });
+  $("q2").textContent = "Q2"; $("q2").style.opacity = cl(p(t,3.2,3.5)); $("q2").style.top="352px";
+  rise($("s2sub"),t,3.95,.45,50);
+
+  /* 3 — next payment */
+  scene($("s3"),t,5,7.45,true); $("s3").style.visibility = (t>=5&&t<7.45)?"visible":"hidden";
+  rise($("s3k"),t,5.05,.4,50); rise($("s3h"),t,5.12,.5,70);
+  rise($("card"),t,5.35,.55,120);
+  $("payNum").textContent = fmt(22650*out5(p(t,5.5,6.15)));
+  $("chip").style.opacity = cl(p(t,5.75,5.95)); $("chip").style.transform="scale("+back(p(t,5.75,6.05))+")";
+  $("row").style.opacity = cl(p(t,5.85,6.15));
+  $("btn").style.opacity = cl(p(t,6.0,6.25));
+  var press = p(t,6.55,6.68) - p(t,6.68,6.85);            /* quick dip */
+  $("btn").style.transform = "scale("+(1-.045*press)+")";
+  var f = out5(p(t,6.66,6.95)); sx($("fill"), f);
+  $("btnT").textContent = t>=6.72 ? "✓  استلمت" : "استلمت";
+  $("btnT").style.color = f>.5 ? "#fff" : "";
+  $("btn").style.borderColor = f>.5 ? "var(--ok)" : "";
+  rise($("s3sub"),t,6.2,.45,50);
+
+  /* curtain: sweeps in from the right, leaves to the left */
+  var c = $("curtain");
+  if (t<7.08 || t>=7.9){ c.style.visibility="hidden"; }
+  else {
+    c.style.visibility="visible";
+    if (t<7.45){ c.style.transformOrigin="right"; sx(c, io(p(t,7.08,7.45))); }
+    else { c.style.transformOrigin="left"; sx(c, 1-io(p(t,7.45,7.9))); }
+  }
+  if (t>=7.2 && t<7.45) $("cnt").style.color="#fff";
+
+  /* 4 — lockup */
+  $("s4").style.visibility = t>=7.45 ? "visible" : "hidden";
+  rise($("w1"),t,7.6,.6,120); rise($("w2"),t,7.75,.6,100);
+  sx($("s4rule"), out5(p(t,7.95,8.55))); sx($("s4rule2"), out5(p(t,8.05,8.65)));
+  rise($("s4lat"),t,8.15,.45,40);
+  rise($("s4tag"),t,8.45,.5,50);
+  $("s4chip").style.opacity = cl(p(t,8.95,9.15)); $("s4chip").style.transform="scale("+back(p(t,8.95,9.3))+")";
+};
+window.ready = document.fonts.ready.then(function(){
+  return Promise.all(["400","500","600","700"].map(function(w){ return document.fonts.load(w+' 40px "IBM Plex Sans Arabic"', "ميدان"); })
+    .concat(["500","600"].map(function(w){ return document.fonts.load(w+' 40px "IBM Plex Mono"', "0123"); })));
+}).then(function(){ window.seek(0); return true; });
+/* live preview when opened in a browser */
+if (!/[?&]render/.test(location.search)){
+  var t0 = performance.now();
+  (function loop(now){ window.seek(((now-t0)/1000) % (DUR+1)); requestAnimationFrame(loop); })(t0);
+}
+</script>
+</body>
+</html>
